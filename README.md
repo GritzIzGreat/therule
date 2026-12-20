@@ -4,7 +4,7 @@ Open index.html in a browser or serve this folder with python3 -m http.server 80
 
 ## How to play
 
-New players can try a guided practice puzzle with no score penalty. Replay it from How to play & stats. Direct challenges and Gauntlet links open immediately.
+The four-step demo opens on first launch, including shared links. Complete it or choose Skip demo to play the requested puzzle. Existing saves from before this demo see it once too. Play demo repeats it without changing the current puzzle, selections or score. Short tips guide players until their first solve.
 
 - Daily rotates through 107 word and number puzzles at midnight UTC. Unlimited offers 123 word and number puzzles, allows skipping and keeps drafts by puzzle.
 - Shapes has 20 rules. Tap each of four slots to cycle through circle, triangle, square and diamond, then test the strip.
