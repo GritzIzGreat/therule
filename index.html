@@ -100,16 +100,19 @@ h1 em{color:#316e51}
 .side[open]{width:100%;padding:0 22px 8px;border-radius:18px}
 summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-align:center}
 .sample{border-radius:7px;padding:10px 13px;font-size:16px;font-variant-numeric:tabular-nums}
-.verify h3{font-size:14px;margin:16px 0 9px}
-.verify label{font-size:14px}
+#question{font-size:18px;letter-spacing:-.025em;margin:0 0 4px;scroll-margin:20px}
+#question strong,#picked{color:var(--yes)}
+#instructions{font-size:14px;color:var(--muted);margin-bottom:14px}
+#verify:not(.hidden) .primary{background:var(--yes);border-color:var(--yes)}
+#play-area:has(.verify:not(.hidden)) .notice:empty{display:none}
 .verify .inputrow{justify-content:space-between;align-items:center;flex-wrap:nowrap}
-.verify select{min-width:0;flex:1;font:inherit;background:white;color:inherit;border:1px solid #89897e;padding:0 9px;border-radius:9px;height:46px}
-#parameter{flex:0 0 84px;height:46px;padding:8px}
 #tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-#tiles button{border:1px solid #b6b9ac;border-radius:9px;color:inherit;background:white;padding:8px 2px;overflow-wrap:anywhere;font-size:14px;font-weight:650;min-height:48px}
+#tiles button{position:relative;border:1px solid #b6b9ac;border-radius:9px;color:inherit;background:white;padding:11px 4px;overflow-wrap:anywhere;font-size:14px;font-weight:650;min-height:48px}
 #tiles button[aria-pressed=true]{background:#225940;color:white;border-color:#225940;box-shadow:inset 0 0 0 2px #225940,inset 0 0 0 3px #ffffffaa}
+#tiles button[aria-pressed=true]::after{content:"";position:absolute;top:5px;right:7px;width:4px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
 #tiles .glyph{color:inherit;gap:4px}
-#cost{font-size:13px;color:var(--muted);margin:10px 0}
+.proofinfo{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;margin:10px 0;font-size:13px;color:var(--muted)}
+#picked{font-weight:650;font-variant-numeric:tabular-nums}
 @media(max-width:840px){
 .balloon{left:4%;top:15%;width:8vw}.sun{right:3%;top:14%;width:12vw}
 .lede{max-width:72vw;margin:0 auto 14px}
@@ -142,7 +145,6 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 button{transition:transform .13s ease,background-color .13s ease,border-color .13s ease}
 button:active:not(:disabled){transform:scale(.97)}
 }
-#parameter{min-width:0}
 @media(max-width:620px){.eyebrow{letter-spacing:.06em;font-size:10px;max-width:70vw;margin:auto}}
 @media(max-height:650px) and (min-width:621px){.header{min-height:59px}h1{font-size:42px}.lede{margin-bottom:10px}.card{padding:17px}}
 .valley.paused *{animation-play-state:paused}
@@ -217,12 +219,11 @@ button:active:not(:disabled){transform:scale(.97)}
           <div id="clue" role="status" hidden></div><p class="notice" id="notice" role="status" aria-live="polite"></p>
           <div class="footrow"><span class="tiny"><span id="count">0</span> tests</span><button class="linkbutton" id="hint">Hint · −15</button><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
-            <label for="theory">1. What’s the rule?</label>
-            <div class="inputrow"><select id="theory"></select><input hidden id="parameter" maxlength="8" autocomplete="off"></div>
-            <h3>2. Select every example it accepts</h3>
-            <div id="tiles"></div>
-            <p id="cost"></p>
-            <div class="inputrow"><button class="linkbutton" id="back">← Back to testing</button><button class="primary" id="confirm" disabled>Check proof</button></div>
+            <h3 id="question" tabindex="-1">Which <span id="items"></span> belong in <strong>Accepted</strong>?</h3>
+            <p id="instructions">Select all that fit. Tap again to deselect.</p>
+            <div id="tiles" role="group" aria-labelledby="question" aria-describedby="instructions"></div>
+            <div class="proofinfo"><span id="picked" role="status"></span><span id="cost"></span></div>
+            <div class="inputrow"><button class="linkbutton" id="back">← Keep testing</button><button class="primary" id="confirm" aria-describedby="cost" disabled>Check answer</button></div>
           </div>
         </div>
         <div class="result hidden" id="result" role="status"><div class="tiny">EXPERIMENT COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
@@ -231,7 +232,7 @@ button:active:not(:disabled){transform:scale(.97)}
     <details class="side"><summary>How to play &amp; stats</summary>
       <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples.</span></div>
       <div class="step"><span class="number">02</span><span>Try your own examples. Each test costs 2 points.</span></div>
-      <div class="step"><span class="number">03</span><span>Name the rule and select every matching tile. One wrong tile or rule costs 20 points.</span></div>
+      <div class="step"><span class="number">03</span><span>Choose “I know the rule” and select every tile that belongs in Accepted. Leave the others blank. A miss costs 20 points.</span></div>
       <div class="divider"></div><h3>Your notebook</h3>
       <div class="stat"><span class="muted">Puzzles solved</span><strong id="solved-stat">0</strong></div>
       <div class="stat"><span class="muted">Score / 100</span><strong id="today-stat">0</strong></div>
@@ -351,25 +352,6 @@ const labels={daily:'Daily',unlimited:'Unlimited',visual:'Shapes',gauntlet:'Gaun
 const random=()=>Math.floor(Math.random()*1e8)
 const score=r=>Math.max(0,100-2*(r.tests.length-4)-20*r.wrong-15*r.hints)
 const normal=x=>x.toLowerCase()
-// Same menu for every puzzle in a category. Never single out the right answer.
-const menus={
- word:[
-  ['contains','Contains the letter …','Letter'],['ends','Ends with E'],
-  ['vowels','Starts with a vowel'],['letters','Has exactly this many letters …','Count'],
-  ['length','Has an even number of letters'],['vowelcount','Has this many vowels (A E I O U) …','Count'],
-  ['doubles','Has identical letters side by side'],['unique','Has no repeated letters'],
-  ['palindrome','Reads the same backwards']
- ],
- number:[
-  ['multiple','Is divisible by …','Divisor'],['lastdigit','Ends in …','Digit'],
-  ['digitsum','Its digits add up to …','Sum'],['odd','Is odd'],['prime','Is prime'],
-  ['square','Is a perfect square'],['ascending','Digits never decrease from left to right']
- ],
- shape:visuals.map(q=>[q.id,q.rule])
-}
-function answerKey(id){
- return ({three:'multiple-3',five:'lastdigit-5',vowelcount:'vowelcount-2'})[id]||id.replace(/^vowels-/,'vowelcount-')
-}
 function pickProof(p,r){
  const used=new Set([...r.tests.map(t=>normal(t.value)),...r.seen.map(normal)])
  const pool=new Map([...p.checks,...pools[p.kind]].map(x=>[normal(x),x]))
@@ -381,30 +363,12 @@ function pickProof(p,r){
  return shuffle([...yes.slice(0,n),...no.slice(0,8-n)],random())
 }
 function updateProof(){
- const kind=$('theory').value
- const param=menus[p.kind].find(([id])=>id===kind)?.[2]
- const field=$('parameter')
- field.hidden=!param
- field.placeholder=param||''
- field.setAttribute('aria-label',param||'Value')
- field.inputMode=param==='Letter'?'text':'numeric'
- const raw=field.value.trim().toLowerCase()
- const valid=!param||(param==='Letter'?/^[a-z]$/.test(raw):/^\d{1,8}$/.test(raw))
- r.theory=kind
- r.param=field.value
- $('confirm').disabled=!kind||!valid||!r.selected.length
+ text('picked',r.selected.length+' selected')
+ $('confirm').disabled=!r.selected.length
  save()
- return kind+(param?'-'+(param==='Letter'?raw:Number(raw)):'')
 }
 function showProof(){
- const menu=$('theory')
- menu.replaceChildren()
- for(const [value,label] of [['','Choose the rule…'],...menus[p.kind]]){
-   const option=document.createElement('option')
-   option.value=value;option.textContent=label;menu.append(option)
- }
- menu.value=r.theory||''
- $('parameter').value=r.param||''
+ text('items',{word:'words',number:'numbers',shape:'patterns'}[p.kind])
  $('tiles').replaceChildren()
  r.proof.forEach((x,i)=>{
    const b=document.createElement('button')
@@ -421,8 +385,6 @@ function showProof(){
  text('cost',isRun()?'A miss costs 20 points and one life.':'A miss costs 20 points.')
  updateProof()
 }
-$('theory').onchange=()=>{$('parameter').value='';updateProof()}
-$('parameter').oninput=updateProof
 function newRun(){
  const ids=['Easy','Easy','Medium','Medium','Hard'].map((level,i)=>{
    const group=[puzzles,visuals,puzzles,visuals,visuals][i]
@@ -574,7 +536,7 @@ $('begin-verify').onclick=()=>{
  }
  delete r.pending
  r.selected??=[]
- render();$('theory').focus()
+ render();$('question').focus()
 }
 function back(){
  r.proof=null;render();$('begin-verify').focus()
@@ -582,15 +544,15 @@ function back(){
 $('back').onclick=()=>{r.pending=r.proof;back()}
 $('confirm').onclick=()=>{
  if(!r.proof||$('confirm').disabled)return
- const correct=updateProof()===answerKey(p.id)&&r.proof.every((x,i)=>p.fn(x)===r.selected.includes(i))
+ const correct=r.proof.every((x,i)=>p.fn(x)===r.selected.includes(i))
  r.seen.push(...r.proof)
- delete r.selected;delete r.theory;delete r.param
+ delete r.selected
  if(!correct){
    r.wrong++
    if(isRun()&&--run.lives===0){
      r.lost=true;r.proof=null;render();$('next').focus();return
    }
-   back();notice('The rule and selections didn’t match. Try another test.',true);return
+   back();notice('Not quite. Check for a missing tile or an extra one next time.',true);return
  }
  r.proof=null;r.win=true
  if(isRun()){
