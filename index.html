@@ -19,7 +19,7 @@
     .nav{display:flex;gap:9px;flex-wrap:wrap}
     .nav button,.ghost{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:9px 15px;font-size:13px;font-weight:650}
     .nav button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-    main{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:70px;padding:70px 0 100px}
+    main{display:grid;gap:70px;padding:70px 0 100px}
     .eyebrow,.tiny{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
     h1{font-size:clamp(46px,7.7vw,84px);line-height:.98;letter-spacing:-.075em;font-weight:750;margin:15px 0 17px;max-width:690px;text-wrap:balance}
     .lede{color:var(--muted);font-size:16px;margin:0 0 34px;max-width:520px}
@@ -43,57 +43,21 @@
     .notice.good{color:var(--yes)}.notice.bad{color:var(--no)}
     .footrow{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;flex-wrap:wrap}
     .linkbutton{border:0;padding:0;background:none;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px;font-weight:650}
-    .side{padding-top:6px}
     .side h3{font-size:13px;letter-spacing:.02em;margin-bottom:16px}
     .step{border-top:1px solid var(--line);padding:15px 0;display:flex;gap:12px;font-size:13px;color:var(--muted)}
     .number{color:var(--ink);font-family:ui-monospace,monospace;font-weight:700}
     .stat{display:flex;justify-content:space-between;font-size:13px;padding:12px 0;border-top:1px solid var(--line)}
     .stat strong{font-variant-numeric:tabular-nums}
     .muted{color:var(--muted)}.hidden{display:none!important}
-    .verify{margin-top:23px;border-radius:12px;border:1px solid #c5d59b;background:#f1f5e2;padding:19px}
-    .verify h3{font-size:17px;letter-spacing:-.035em;margin-bottom:8px}
-    .verify p{font-size:13px;color:#57634b;margin-bottom:12px}
-    .choices{display:flex;gap:8px}
-    .choices button{flex:1;padding:11px;border:1px solid #c5c7ab;border-radius:8px;background:#fffdf6;font-weight:750}
-    
     .result{padding:22px;border-radius:12px;background:var(--lime);margin-top:22px}
     .result h3{font-size:30px;letter-spacing:-.055em;margin-bottom:8px}
     .result p{font-size:14px;margin-bottom:18px}
     .resultactions{display:flex;gap:9px;flex-wrap:wrap}
     .resultactions button{border-radius:8px;padding:10px 14px;border:1px solid #5e6933;background:transparent;font-weight:700;font-size:13px}
     .resultactions button:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
-    .tag{display:inline-block;border-radius:5px;background:#eaeadf;color:#53554e;padding:3px 7px;font:700 11px ui-monospace,monospace}
-    footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--muted)}
-    @media(max-width:750px){.header{min-height:74px}.logo{font-size:25px}.nav button{padding:8px 11px}main{grid-template-columns:1fr;gap:45px;padding:45px 0 70px}.side{max-width:550px}.card{padding:20px}.shell{width:min(100% - 28px,1080px)}}
-    @media(max-width:380px){.examples{gap:8px}.sample{font-size:12px;padding:10px}.inputrow{flex-wrap:wrap}.inputrow .primary{width:100%}}
-    @media(prefers-reduced-motion:no-preference){button{transition:background .16s ease,border-color .16s ease,transform .16s ease}button:active:not(:disabled){transform:translateY(1px)}}
-  
-/* Laboratory identity: printed instrument panel, not a new layout. */
-body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.035' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
 .logo{position:relative;display:inline-flex;align-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:900;letter-spacing:-.065em;font-size:32px;padding:4px 12px;line-height:1.1;background:linear-gradient(var(--ink),var(--ink)) left top/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left top/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) left bottom/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left bottom/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/2px 9px no-repeat}
-header{border-bottom:3px double var(--line)}
-.lab-strip{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
-.lab-strip:after{content:"";height:8px;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px);border-bottom:1px solid var(--line)}
-.card{position:relative;border-radius:8px;box-shadow:0 1px 2px #27282408,0 5px 12px #27282408,0 16px 36px #27282406}
-.card:before{content:"";position:absolute;inset:5px;border:1px solid #2728240b;border-radius:4px;pointer-events:none}
-.instrument{display:block;width:100%;height:auto;margin:0 0 22px;color:var(--ink)}
 .sample{border-radius:4px;border-left:3px solid currentColor}
-.sample.yes:before{content:"+";margin-right:9px;font-family:monospace}
-.sample.no:before{content:"−";margin-right:9px;font-family:monospace}
-@media(prefers-reduced-motion:no-preference){.sample.fresh{animation:stamp-in 160ms ease-out both}@keyframes stamp-in{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
-@media(max-width:750px){.logo{font-size:26px}.header{gap:10px;flex-wrap:wrap;padding:12px 0}.instrument{max-width:250px}}
 :root{--muted:#60625a;--no:#98443c}
-main{padding:38px 0 55px;gap:54px;grid-template-columns:minmax(0,1fr) 282px}
-h1{font-size:clamp(46px,6.2vw,74px);margin:12px 0}
-.lede{margin-bottom:22px;max-width:none}
-.meter{background:#e4deca;border:1px solid #bcb69f;border-radius:13px;padding:12px;margin-bottom:28px;box-shadow:inset 0 2px #fff9,0 3px #bdb7a6,0 9px 14px #392e1112}
-.plate{display:flex;align-items:center;justify-content:space-between;font:700 10px monospace;letter-spacing:.08em}
-.plate b{background:var(--ink);color:var(--paper);padding:3px 6px;border-radius:2px}
-.plate i{width:10px;height:10px;background:#ea6536;box-shadow:inset 1px 1px 3px #fff9,0 0 0 2px #918974;border-radius:50%}
-.grille{width:53%;height:12px;background:repeating-linear-gradient(90deg,#716e5f 0 3px,#fff6 3px 4px,transparent 4px 7px)}
-.screen{display:block;width:100%;margin:11px 0;color:#ccf888;background:radial-gradient(#244334,#10241e);border:5px solid #373b32;border-radius:14px;box-shadow:0 1px 1px #fff9,inset 0 0 12px #0007}
-#signal,#tip{filter:drop-shadow(0 0 3px currentColor)}
-#leds{font-size:16px;line-height:1;color:#43582d}
 .card-heading{justify-content:start;margin-bottom:15px}
 #reset{margin-left:auto}
 .examples{max-height:260px;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -112,24 +76,135 @@ h1{font-size:clamp(46px,6.2vw,74px);margin:12px 0}
 #track .now{background:#a4ba43}
 #clue{padding:9px 12px;background:#f7efca;font-size:14px;margin-top:12px}
 #fallback{margin-top:12px;width:100%;height:95px;font:14px system-ui}
-#verify-item{text-align:center;padding:12px}
-#verify-yes{color:var(--yes)}#verify-no{color:var(--no)}
 input{border-color:#89897e}
 @media(hover:hover) and (pointer:fine){
 .primary:hover{background:#414539}
-.choices button:hover,#keys button:hover,.nav button:hover{border-color:#547d31}
+#tiles button:hover,#keys button:hover,.nav button:hover{border-color:#547d31}
 #begin-verify:hover{background:#c6e250}}
-@media(max-width:850px){main{grid-template-columns:100%;gap:24px;padding-top:23px}.side{max-width:none}.meter{max-width:282px}.lab-strip{display:none}.nav{gap:5px}.nav button{padding:6px 10px}}
 @media(max-width:580px){.header{justify-content:center}.nav{width:100%}.nav button{flex:1;padding:4px;font-size:12px}.logo{font-size:29px}.card{padding:17px}.examples{gap:9px}.sample{padding:9px 6px}.glyph{gap:4px}.footrow .tiny{letter-spacing:.03em}.footrow{gap:5px}#begin-verify{padding:0 9px}.lede{font-size:14px}.inputrow{flex-wrap:wrap}.inputrow input{min-width:130px}.primary{flex:auto}.card-heading{gap:6px}h2{font-size:16px}}
+.valley,.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.valley{z-index:-1;overflow:hidden}
+.balloon,.sun{position:absolute;width:min(10vw,16vh);left:10%;top:21%}
+.sun{left:auto;right:9%;width:min(14vw,21vh);top:16%}
+header{border:0}
+.header{min-height:76px}
+.nav{gap:2px;padding:3px;background:#fffdf6bf;border-radius:28px}
+.nav button{border-color:transparent}
+main.shell{display:block;width:min(620px,100% - 26px);padding:clamp(12px,3vh,48px) 0 56px}
+.eyebrow,.lede,h1{text-align:center;color:#253e38}
+h1{font:700 clamp(44px,6vw,72px)/1 Georgia,serif;letter-spacing:-.061em;margin:7px auto}
+h1 em{color:#316e51}
+.lede{max-width:none;font-size:15px;text-wrap:balance;margin-bottom:22px}
+.card,.side{position:relative;border:1px solid #403e281f;background:var(--panel);border-radius:18px;box-shadow:0 2px 3px #23362213,0 14px 34px #24321c19}
+.side{margin:14px auto 0;width:fit-content;max-width:100%;border-radius:24px}
+.side[open]{width:100%;padding:0 22px 8px;border-radius:18px}
+summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-align:center}
+.sample{border-radius:7px;padding:10px 13px;font-size:16px;font-variant-numeric:tabular-nums}
+.verify h3{font-size:14px;margin:16px 0 9px}
+.verify label{font-size:14px}
+.verify .inputrow{justify-content:space-between;align-items:center;flex-wrap:nowrap}
+.verify select{min-width:0;flex:1;font:inherit;background:white;color:inherit;border:1px solid #89897e;padding:0 9px;border-radius:9px;height:46px}
+#parameter{flex:0 0 84px;height:46px;padding:8px}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#tiles button{border:1px solid #b6b9ac;border-radius:9px;color:inherit;background:white;padding:8px 2px;overflow-wrap:anywhere;font-size:14px;font-weight:650;min-height:48px}
+#tiles button[aria-pressed=true]{background:#225940;color:white;border-color:#225940;box-shadow:inset 0 0 0 2px #225940,inset 0 0 0 3px #ffffffaa}
+#tiles .glyph{color:inherit;gap:4px}
+#cost{font-size:13px;color:var(--muted);margin:10px 0}
+@media(max-width:840px){
+.balloon{left:4%;top:15%;width:8vw}.sun{right:3%;top:14%;width:12vw}
+.lede{max-width:72vw;margin:0 auto 14px}
+}
+@media(max-width:620px){
+.header{flex-direction:column;gap:10px;padding-top:14px}
+.nav{width:100%}.nav button{padding:5px;flex:1;font-size:12px}
+.balloon{top:136px;width:10vw}.sun{top:140px;width:14vw}
+#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:16px}.examples{gap:8px;max-height:190px}.sample{padding:9px 5px;font-size:14px}
+.glyph{gap:3px;font-size:13px}
+.footrow{gap:5px}.footrow .tiny{font-size:10px;letter-spacing:0}
+.primary{padding:10px 13px;flex:0 0 auto}
+.inputrow{flex-wrap:wrap}.verify .primary{font-size:14px}
+#keys:not([hidden]){gap:3px}
+.lede{font-size:13px}
+}
+@media(max-width:370px){.inputrow:has(#keys:not([hidden])) .primary{width:100%}.footrow{justify-content:space-around}#begin-verify{flex:auto}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(7px)}}
+@keyframes float{to{transform:translate(7px,-16px) rotate(3deg)}}
+@keyframes drift{to{transform:translateX(45px)}}
+@keyframes glide{to{transform:translate(18px,-6px)}}
+@keyframes sparkle{to{opacity:.4}}
+.balloon{animation:float 6s ease-in-out infinite alternate}
+.drift{animation:drift 28s ease-in-out infinite alternate}
+.flock{animation:glide 9s ease-in-out infinite alternate}
+.glints{animation:sparkle 3s ease-in-out infinite alternate}
+.card,.verify,.result,.fresh{animation:rise .22s cubic-bezier(.19,1,.22,1)}
+button{transition:transform .13s ease,background-color .13s ease,border-color .13s ease}
+button:active:not(:disabled){transform:scale(.97)}
+}
+#parameter{min-width:0}
+@media(max-width:620px){.eyebrow{letter-spacing:.06em;font-size:10px;max-width:70vw;margin:auto}}
+@media(max-height:650px) and (min-width:621px){.header{min-height:59px}h1{font-size:42px}.lede{margin-bottom:10px}.card{padding:17px}}
+.valley.paused *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#motion{display:none}}
 </style>
 </head>
 <body>
+<div class="valley" aria-hidden="true">
+<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#dbe9e4"/><stop offset=".38" stop-color="#fbf3da"/><stop offset=".77" stop-color="#fac68e"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#d9e1c6"/><stop offset="1" stop-color="#649792"/></linearGradient>
+ <path id="mist" d="M0 0q5-8 35-9 12-22 47-17 24-43 66-30 23 5 32 33 24-16 44 5 30-2 33 9 47 2 57 9z"/>
+ <path id="fir" d="M0 0l-6 19 3-1-7 16 4-2-7 17 5-2-8 17 14-3v10h4V61l14 3-8-17 5 2-7-17 4 2-7-16 3 1z"/>
+ <g id="grove"><use href="#fir"/><use href="#fir" transform="translate(13 22) scale(.73)"/><use href="#fir" transform="translate(26 12) scale(.8)"/><use href="#fir" transform="translate(40 30) scale(.56)"/></g>
+ <g id="woods"><use href="#grove"/><use href="#grove" transform="translate(50 -15) scale(1.25)"/><use href="#grove" x="106" y="5"/><use href="#grove" transform="translate(151 22) scale(.72)"/></g>
+</defs>
+<path fill="url(#air)" d="M0 0H1440V900H0Z"/>
+<g fill="#fffdf0" opacity=".84">
+ <g class="drift"><use href="#mist" x="-82" y="279"/><use href="#mist" x="1185" y="337"/><use href="#mist" x="892" y="160" transform="translate(454 44) scale(.56)"/></g>
+ <use href="#mist" transform="translate(228 420) scale(.59)"/><use href="#mist" transform="translate(1000 420) scale(.77)"/>
+</g>
+<path fill="#dac7a1" d="M0 420l80 41 53 9 70 47 115-87 24 5 78-70 179 199 412 54 69-154 37-27 21 4 93-77 97 94 112-54v315H0Z"/>
+<path fill="#fff1ce" d="M252 480l66-50 24 5 78-70 52 58-77-19-39 47-23-8-30 29 7-21zM1140 440l91-76 67 65-49-24 10 26-38-33-30 34 9-23z"/>
+<path fill="#9bb2a0" d="M0 351l82 90 28 5 61 68 26 5 77 51 142-57 294 152 360-90 74-70 33 4 47-42 43 35 74-84 23 1 76-107v395H0Z"/>
+<path fill="#769589" d="M0 385l63 96 44 17 25 46 187 65 98 84h600l127-86 100-30 76-40 120-169v369H0Z"/>
+<path fill="#507972" d="M0 531Q70 502 193 600T510 716h420q157-45 260-70t250-173v268H0Z"/>
+<path fill="url(#lake)" d="M0 717H1440V900H0Z"/>
+<g fill="#305b54">
+ <use href="#woods" transform="translate(0 572) scale(1.1)"/><use href="#woods" transform="translate(181 642) scale(.66)"/>
+ <use href="#woods" transform="translate(1440 562) scale(-1.35 1.35)"/><use href="#woods" transform="translate(1209 650) scale(-.62 .62)"/>
+ <path d="M0 602L225 650 315 678 451 722H0ZM1440 605L1220 653 1100 681 997 723H1440Z"/>
+</g>
+<path class="glints" d="M24 754h127m59 14h95m-67-20h122m-60 26h120m-126 32h52m665-23h116m72-24h42m-165-19h190m-176 85h142m-248 20h105m-817 21h206" fill="none" stroke="#ffefd2" stroke-width="3"/>
+<g fill="#183e3b">
+ <path d="M0 667Q98 698 180 749Q301 824 581 900H0ZM1440 626Q1360 650 1300 734Q1160 816 849 900H1440Z"/>
+ <use href="#grove" transform="translate(0 540) scale(2.9)"/><use href="#grove" transform="translate(1440 490) scale(-2.7 2.7)"/>
+ <use href="#grove" transform="translate(221 722) scale(1.9)"/><use href="#grove" transform="translate(1150 769) scale(-1.8 1.8)"/>
+</g>
+<g fill="#102e30"><use href="#grove" transform="translate(7 606) scale(4.8)"/><use href="#grove" transform="translate(1407 579) scale(-5 5)"/></g>
+</svg>
+<svg class="balloon" viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+ <g stroke="#654932" fill="none" stroke-width="2"><path d="M61 148l10 35m28-35-10 35M80 151v32"/></g>
+ <path fill="#d94c32" d="M66 162C53 134 9 112 9 69 9-19 151-19 151 69c0 43-44 65-57 93Z"/>
+ <path fill="#ffdf99" d="M69 162C60 122 31 108 31 67 31-17 129-17 129 67c0 41-29 55-38 95Z"/>
+ <path fill="#ed6035" d="M75 162C69 121 61 105 61 67 61-17 99-17 99 67c0 38-8 54-14 95Z"/>
+ <path fill="#802a21" opacity=".27" d="M9 66Q91 116 146 43C167 98 112 125 94 162H66Q59 149 38 126T9 66"/>
+ <path stroke="#ffe3a4" fill="none" stroke-width="3" d="M13 94q15 15 26 4 12 20 24 5 17 19 34 0 12 15 24-5 11 11 26-4"/>
+ <path fill="#513b2a" d="M65 157h30v7H65zM66 180h28l-3 19H69Z"/><path fill="#cd8748" d="M69 185h18v11H71Z"/>
+</svg>
+<svg class="sun" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+ <circle fill="#ffda91" cx="115" cy="83" r="79" opacity=".45"/><circle fill="#ffb86a" cx="115" cy="83" r="64"/>
+ <g fill="none" stroke="#465753" stroke-width="3" stroke-linecap="round" class="flock"><path d="M10 118q12-1 18 9 6-13 17-15M65 97q8 1 12 7 3-8 10-9M73 135q11-1 16 7 6-11 14-11M129 116q6 0 10 5 5-6 10-6"/></g>
+</svg>
+</div>
+
   <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">the rule</a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
   <main class="shell">
     <section aria-label="Game">
-      <div class="lab-strip">Department of hidden patterns</div><div class="eyebrow" id="mode-label">Today's experiment</div>
-      <h1>Find what<br>connects them<span style="color:#809144">.</span></h1>
-      <p class="lede" id="intro">Test your ideas, then sort three new examples to prove your theory.</p>
+      <div class="eyebrow" id="mode-label"></div>
+      <h1>Find the <em>rule</em></h1>
+      <p class="lede" id="intro">Test an idea. What do the accepted examples have in common?</p>
       <div class="card">
         <div class="card-heading"><h2 id="puzzle-name">Experiment</h2><span class="pill" id="difficulty">Easy</span><button class="linkbutton" id="reset">Skip ↗</button></div>
         <div id="track" hidden></div><div class="examples">
@@ -142,44 +217,29 @@ input{border-color:#89897e}
           <div id="clue" role="status" hidden></div><p class="notice" id="notice" role="status" aria-live="polite"></p>
           <div class="footrow"><span class="tiny"><span id="count">0</span> tests</span><button class="linkbutton" id="hint">Hint · −15</button><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
-            <h3>Prove your theory.</h3><p>Get three in a row. A miss sends you back to testing.</p>
-            <p class="tiny" id="verify-progress">Example 1 of 3</p><h3 id="verify-item" aria-live="polite" style="font-size:26px"></h3>
-            <div class="choices"><button id="verify-yes" type="button">✓ Accept</button><button id="verify-no" type="button">✕ Reject</button></div>
-            <button class="linkbutton" id="back">← Back to testing</button>
+            <label for="theory">1. What’s the rule?</label>
+            <div class="inputrow"><select id="theory"></select><input hidden id="parameter" maxlength="8" autocomplete="off"></div>
+            <h3>2. Select every example it accepts</h3>
+            <div id="tiles"></div>
+            <p id="cost"></p>
+            <div class="inputrow"><button class="linkbutton" id="back">← Back to testing</button><button class="primary" id="confirm" disabled>Check proof</button></div>
           </div>
         </div>
         <div class="result hidden" id="result" role="status"><div class="tiny">EXPERIMENT COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
       </div>
     </section>
-    <aside class="side" aria-label="How to play and statistics">
-      <div class="meter" aria-hidden="true">
-<div class="plate"><b>TR–05</b> PATTERN ANALYSER <i></i></div>
-<svg viewBox="0 0 230 111" class="screen">
-<defs>
-<pattern id="grid" width="19" height="17" patternUnits="userSpaceOnUse"><path d="M19 0H0V17" stroke="#426050" fill="none" stroke-width=".85"/></pattern>
-<pattern id="scan" width="5" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h5" stroke="#000" opacity=".21"/></pattern>
-</defs>
-<rect width="230" height="111" fill="url(#grid)"/>
-<path d="M0 51H230M115 0V87" stroke="#67836b" stroke-dasharray="2 3"/>
-<path id="signal" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
-<circle id="tip" r="3" cx="219" fill="currentColor"/>
-<rect width="230" height="111" fill="url(#scan)"/>
-<text id="readout" x="10" y="100" fill="currentColor" font-size="10" font-family="monospace" letter-spacing="1"></text>
-</svg>
-<div class="plate"><span class="grille"></span><span id="leds">○ ○ ○</span></div></div>
-<div class="tiny" style="margin-bottom:12px">FIELD NOTES</div><h3>How to play</h3>
+    <details class="side"><summary>How to play &amp; stats</summary>
       <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples.</span></div>
       <div class="step"><span class="number">02</span><span>Try your own examples. Each test costs 2 points.</span></div>
-      <div class="step"><span class="number">03</span><span>Sort three new examples in a row. Each miss costs 20 points.</span></div>
+      <div class="step"><span class="number">03</span><span>Name the rule and select every matching tile. One wrong tile or rule costs 20 points.</span></div>
       <div class="divider"></div><h3>Your notebook</h3>
       <div class="stat"><span class="muted">Puzzles solved</span><strong id="solved-stat">0</strong></div>
       <div class="stat"><span class="muted">Score / 100</span><strong id="today-stat">0</strong></div>
       <div class="stat"><span class="muted">Daily streak</span><strong id="streak-stat">0</strong></div><div class="stat"><span class="muted">Best daily streak</span><strong id="best-stat">0</strong></div><div class="stat"><span class="muted">Best Gauntlet / 500</span><strong id="mode-stat">Daily</strong></div>
       <p style="font-size:12px;color:var(--muted);margin-top:20px">No account needed. Your progress stays in this browser.</p>
-      <span class="tag">FIELD STATION / 05</span>
-    </aside>
+      <button class="linkbutton" id="motion">Pause scenery</button>
+    </details>
   </main>
-  <footer><div class="shell">the rule / think carefully, test boldly.</div></footer>
   <script>
   (() => {
     "use strict";
@@ -265,7 +325,7 @@ const visuals=visualRules.map(([rule,fn,hint],i)=>{
  samples:[...pool.filter(fn).slice(0,2),...pool.filter(x=>!fn(x)).slice(0,2)],checks:[]}
 })
 const all=puzzles.concat(visuals)
-const lexicon=[...new Set([...words,...'Noon Rotator Refer Tenet Pop Deed Rotor Eye Wow Mom Dad Racecar Stats Solos Peep Otto Anna Hannah Pip Ada Bib Tot Bob Eve'.split(' ')])]
+const lexicon=[...new Set([...words,...'Noon Rotator Refer Tenet Pop Deed Rotor Eye Wow Mom Dad Racecar Stats Solos Peep Otto Anna Hannah Pip Ada Bib Tot Bob Eve Watercolour Exploration Celebration Destination Observation Perspective Independent Photography Imagination Information Aquarium Education Beautiful Adventure Universe Yesterday Symphony Whistle Yellow Window Willow Mystery Whisper Butterfly'.split(' ')])]
 const pools={word:lexicon,number:nums,shape:patterns}
 const tips=['Look at the first letter.','Compare neighbours.','Count letters and try pairs.','Check the ending.','Try consecutive numbers.','Think about division.','Try multiplying a number by itself.','Read backwards.','Look at the last digit.','Count A, E, I, O and U.']
 const day=()=>Math.floor(Date.now()/86400000)
@@ -281,19 +341,88 @@ function save(){
  try{localStorage.setItem(storageKey,JSON.stringify(store))}
  catch{document.querySelector('.side>p').textContent='Storage unavailable. Progress lasts for this session.'}
 }
+function motion(){
+ document.querySelector('.valley').classList.toggle('paused',!!store.paused)
+ $('motion').textContent=store.paused?'Resume scenery':'Pause scenery'
+}
+$('motion').onclick=()=>{store.paused=!store.paused;motion();save()}
+motion()
 const labels={daily:'Daily',unlimited:'Unlimited',visual:'Shapes',gauntlet:'Gauntlet',challenge:'Challenge'}
 const random=()=>Math.floor(Math.random()*1e8)
 const score=r=>Math.max(0,100-2*(r.tests.length-4)-20*r.wrong-15*r.hints)
 const normal=x=>x.toLowerCase()
+// Same menu for every puzzle in a category. Never single out the right answer.
+const menus={
+ word:[
+  ['contains','Contains the letter …','Letter'],['ends','Ends with E'],
+  ['vowels','Starts with a vowel'],['letters','Has exactly this many letters …','Count'],
+  ['length','Has an even number of letters'],['vowelcount','Has this many vowels (A E I O U) …','Count'],
+  ['doubles','Has identical letters side by side'],['unique','Has no repeated letters'],
+  ['palindrome','Reads the same backwards']
+ ],
+ number:[
+  ['multiple','Is divisible by …','Divisor'],['lastdigit','Ends in …','Digit'],
+  ['digitsum','Its digits add up to …','Sum'],['odd','Is odd'],['prime','Is prime'],
+  ['square','Is a perfect square'],['ascending','Digits never decrease from left to right']
+ ],
+ shape:visuals.map(q=>[q.id,q.rule])
+}
+function answerKey(id){
+ return ({three:'multiple-3',five:'lastdigit-5',vowelcount:'vowelcount-2'})[id]||id.replace(/^vowels-/,'vowelcount-')
+}
 function pickProof(p,r){
  const used=new Set([...r.tests.map(t=>normal(t.value)),...r.seen.map(normal)])
- const pool=[...new Set([...p.checks,...pools[p.kind]])].filter(x=>!used.has(normal(x)))
- const bag=shuffle(pool,781+all.indexOf(p)*777+r.seen.length*157)
- const yes=bag.filter(p.fn), no=bag.filter(x=>!p.fn(x))
- if(!yes.length||!no.length||bag.length<3)return null
- const first=yes.pop(),second=no.pop()
- return shuffle([first,second,bag.find(x=>x!==first&&x!==second)],98767+all.indexOf(p)*13757+r.seen.length*353)
+ const pool=new Map([...p.checks,...pools[p.kind]].map(x=>[normal(x),x]))
+ const bag=shuffle([...pool.values()].filter(x=>!used.has(normal(x))),random())
+ const yes=bag.filter(p.fn),no=bag.filter(x=>!p.fn(x))
+ const min=Math.max(3,8-no.length),max=Math.min(5,yes.length)
+ if(max<min)return null
+ const n=min+Math.floor(Math.random()*(max-min+1))
+ return shuffle([...yes.slice(0,n),...no.slice(0,8-n)],random())
 }
+function updateProof(){
+ const kind=$('theory').value
+ const param=menus[p.kind].find(([id])=>id===kind)?.[2]
+ const field=$('parameter')
+ field.hidden=!param
+ field.placeholder=param||''
+ field.setAttribute('aria-label',param||'Value')
+ field.inputMode=param==='Letter'?'text':'numeric'
+ const raw=field.value.trim().toLowerCase()
+ const valid=!param||(param==='Letter'?/^[a-z]$/.test(raw):/^\d{1,8}$/.test(raw))
+ r.theory=kind
+ r.param=field.value
+ $('confirm').disabled=!kind||!valid||!r.selected.length
+ save()
+ return kind+(param?'-'+(param==='Letter'?raw:Number(raw)):'')
+}
+function showProof(){
+ const menu=$('theory')
+ menu.replaceChildren()
+ for(const [value,label] of [['','Choose the rule…'],...menus[p.kind]]){
+   const option=document.createElement('option')
+   option.value=value;option.textContent=label;menu.append(option)
+ }
+ menu.value=r.theory||''
+ $('parameter').value=r.param||''
+ $('tiles').replaceChildren()
+ r.proof.forEach((x,i)=>{
+   const b=document.createElement('button')
+   display(b,x)
+   b.setAttribute('aria-pressed',String(r.selected.includes(i)))
+   b.onclick=()=>{
+     if(!r.proof)return
+     r.selected=r.selected.includes(i)?r.selected.filter(j=>j!==i):[...r.selected,i]
+     b.setAttribute('aria-pressed',String(r.selected.includes(i)))
+     updateProof()
+   }
+   $('tiles').append(b)
+ })
+ text('cost',isRun()?'A miss costs 20 points and one life.':'A miss costs 20 points.')
+ updateProof()
+}
+$('theory').onchange=()=>{$('parameter').value='';updateProof()}
+$('parameter').oninput=updateProof
 function newRun(){
  const ids=['Easy','Easy','Medium','Medium','Hard'].map((level,i)=>{
    const group=[puzzles,visuals,puzzles,visuals,visuals][i]
@@ -333,12 +462,7 @@ function stats(){
  text('streak-stat',last>=day()-1?n:0);text('best-stat',best)
  text('mode-stat',store.record||0);text('solved-stat',Object.keys(store.solved).length+(store.stages||0))
  text('count',r.tests.length-4);text('today-stat',score(r))
- const data=r.tests.slice(-12)
- const trace=data.map((t,i)=>'H'+(219-18*(data.length-i))+'V'+(t.ok?28:73)).join('')
- $('signal').setAttribute('d','M9 51'+trace+'H219')
- $('tip').setAttribute('cy',data.at(-1).ok?28:73)
- text('readout',r.win?'RULE CONFIRMED':r.lost?'RUN ENDED':r.proof?'VERIFY / '+r.step+' OF 3':'SAMPLES / '+code(r.tests.length-1))
- text('leds','● '.repeat(r.win?3:r.step||0)+'○ '.repeat(r.win?0:3-(r.step||0)))
+
 }
 function log(fresh=false){
  $('accepted').replaceChildren();$('rejected').replaceChildren()
@@ -364,10 +488,7 @@ function render(){
    $('track').innerHTML=run.ids.map((_,i)=>'<i class="'+(i<run.step||i===run.step&&r.win?'done':i===run.step?'now':'')+'"></i>').join('')
    text('mode-label','Gauntlet · '+(run.step+1)+'/5 · '+run.lives+' lives · '+run.total+' pts')
  }
- if(proof){
-   text('verify-progress','Example '+(r.step+1)+' of 3')
-   display($('verify-item'),r.proof[r.step])
- }
+ if(proof)showProof()
  if(done){
    const end=isRun()&&(r.lost||run.step===4)
    document.querySelector('#result h3').textContent=r.lost?'Out of lives.':end?'Gauntlet cleared!':'You found the rule.'
@@ -384,11 +505,13 @@ function start(next){
  idx=mode==='daily'?stamp*37%puzzles.length:mode==='visual'?puzzles.length+(store.shapeIndex||0):mode==='challenge'?friend:isRun()?run.ids[run.step]:store.freeIndex??0
  p=all[idx]
  key=mode==='daily'?date(stamp)+':'+p.id:mode==='challenge'?'friend:'+idx+':'+target:'free:'+p.id
- const blank=()=>({tests:p.samples.map(value=>({value,ok:p.fn(value)})),seen:[],wrong:0,hints:0,step:0})
+ const blank=()=>({tests:p.samples.map(value=>({value,ok:p.fn(value)})),seen:[],wrong:0,hints:0})
  if(['visual','unlimited'].includes(mode)&&store.replay===p.id)key='replay:'+p.id
  if(isRun())r=run.round??=blank()
- else if(store.solved[key])r={...store.solved[key],win:true,step:3,hints:store.solved[key].hints||0}
+ else if(store.solved[key])r={...store.solved[key],win:true,hints:store.solved[key].hints||0}
  else r=store.drafts[key]??=blank()
+ if(r.proof?.length===3)r.proof=null
+ r.seen??=[]
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(mode===b.id))
  text('mode-label',labels[mode]+' · '+(mode==='daily'?date(stamp):mode==='challenge'?'Beat '+target+' points':p.kind==='shape'?'Visual logic':'Free play'))
  text('puzzle-name','Experiment '+code(idx));text('difficulty',p.difficulty)
@@ -399,7 +522,7 @@ function start(next){
  document.querySelector('label').htmlFor=shape?'':'guess'
  slots=[0,1,2,3];if(shape)edit()
  $('track').hidden=!isRun();$('fallback').hidden=true
- text('intro',isRun()?'Five rules. Three lives. Each wrong call costs a life.':'Test your ideas, then sort three new examples to prove your theory.')
+ text('intro',isRun()?'Five rules. Three lives. Each wrong call costs a life.':'Test an idea. What do the accepted examples have in common?')
  notice('');log();render()
 }
 function advance(){
@@ -434,51 +557,50 @@ $('test-form').onsubmit=e=>{
  }else if(p.kind==='word'&&!/^[a-z]{2,32}$/i.test(value))return notice('Use 2–32 letters from A to Z.',true)
  if(r.tests.some(t=>normal(t.value)===normal(value)))return notice('Already tested. Try another example.',true)
  const ok=p.fn(value)
+ if(r.pending){delete r.pending;delete r.selected}
  r.tests.push({value,ok});log(true);save()
  notice(ok?'Accepted.':'Rejected.',!ok)
  $('guess').value='';if(p.kind!=='shape')$('guess').focus()
 }
 $('hint').onclick=()=>{r.hints=1;render()}
 $('begin-verify').onclick=()=>{
- r.proof=pickProof(p,r)
+ if(r.win||r.lost||r.proof)return
+ notice('')
+ r.proof=r.pending||pickProof(p,r)
  if(!r.proof){
-   r.seen=[];r.proof=pickProof(p,r)
-   if(!r.proof){
-     r.proof=pickProof(p,{tests:r.tests.slice(0,4),seen:[]})
-     notice('Sample bank exhausted. Some of your earlier tests will return.')
-   }else
-   notice('You’ve reached the end of the sample bank. Some checks may repeat.')
- }else notice('')
- r.step=0;render();$('verify-yes').focus()
+   r.seen=[]
+   r.proof=pickProof(p,r)||pickProof(p,{tests:r.tests.slice(0,4),seen:[]})
+   notice('You’ve used up the fresh examples. Some may repeat.')
+ }
+ delete r.pending
+ r.selected??=[]
+ render();$('theory').focus()
 }
 function back(){
- r.step=0;r.proof=null;render();$('begin-verify').focus()
+ r.proof=null;render();$('begin-verify').focus()
 }
-$('back').onclick=back
-function verify(choice,e){
- if(!r.proof)return
- const value=r.proof[r.step]
- r.seen.push(value)
- if(p.fn(value)!==choice){
+$('back').onclick=()=>{r.pending=r.proof;back()}
+$('confirm').onclick=()=>{
+ if(!r.proof||$('confirm').disabled)return
+ const correct=updateProof()===answerKey(p.id)&&r.proof.every((x,i)=>p.fn(x)===r.selected.includes(i))
+ r.seen.push(...r.proof)
+ delete r.selected;delete r.theory;delete r.param
+ if(!correct){
    r.wrong++
    if(isRun()&&--run.lives===0){
-     r.lost=true;r.proof=null;r.step=0;render();$('next').focus();return
+     r.lost=true;r.proof=null;render();$('next').focus();return
    }
-   back();notice('Missed '+(p.kind==='shape'?[...value].map(i=>shapes[i]).join(' · '):value)+'. It was '+(choice?'rejected':'accepted')+'. Try a new theory.',true);return
+   back();notice('The rule and selections didn’t match. Try another test.',true);return
  }
- if(++r.step===3){
-   r.proof=null;r.win=true
-   if(isRun()){
-     store.stages=(store.stages||0)+1
-     run.total+=score(r);store.record=Math.max(store.record||0,run.total)
-   }else{
-     store.solved[key]=r;delete store.drafts[key]
-   }
-   render();$('next').focus()
- }else render()
+ r.proof=null;r.win=true
+ if(isRun()){
+   store.stages=(store.stages||0)+1
+   run.total+=score(r);store.record=Math.max(store.record||0,run.total)
+ }else{
+   store.solved[key]=r;delete store.drafts[key]
+ }
+ render();$('next').focus()
 }
-$('verify-yes').onclick=e=>verify(true,e)
-$('verify-no').onclick=e=>verify(false,e)
 $('next').onclick=$('reset').onclick=advance
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
  if(location.search&&location.protocol!=='file:')history.replaceState(null,'',location.pathname)
