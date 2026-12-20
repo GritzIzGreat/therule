@@ -10,7 +10,7 @@
     :root{color-scheme:light;--paper:#f5f2e9;--ink:#272824;--muted:#73756e;--line:#d9d8cf;--lime:#d6ef6d;--yes:#316e51;--no:#a34f47;--panel:#fffdf6}
     *{box-sizing:border-box}
     body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-    button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+    button,input{font:inherit}button,a,input{touch-action:manipulation}button{min-height:44px}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
     :focus-visible{outline:3px solid #547d31;outline-offset:3px}
     .shell{width:min(100% - 40px,1080px);margin:auto}
     header{border-bottom:1px solid var(--line)}
@@ -88,7 +88,7 @@
           <p class="notice" id="notice" role="status" aria-live="polite"></p>
           <div class="footrow"><span class="tiny"><span id="count">0</span> experiments run</span><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
-            <h3>Prove your theory.</h3><p>For each new example, decide whether it follows the hidden rule. Get all three right to solve the puzzle.</p>
+            <h3>Prove your theory.</h3><p>For each new example, decide whether it follows the hidden rule. Classify all three correctly to solve the puzzle. Incorrect attempts count against your score.</p>
             <p class="tiny" id="verify-progress">Example 1 of 3</p><h3 id="verify-item" style="font-size:26px"></h3>
             <div class="choices"><button id="verify-yes" type="button">✓ Accept</button><button id="verify-no" type="button">✕ Reject</button></div>
             <p class="notice" id="verify-message" aria-live="polite"></p>
@@ -104,10 +104,10 @@
       <div class="step"><span class="number">03</span><span>When you're confident, classify three unseen examples.</span></div>
       <div class="divider"></div><h3>Your notebook</h3>
       <div class="stat"><span class="muted">Puzzles solved</span><strong id="solved-stat">0</strong></div>
-      <div class="stat"><span class="muted">Experiments today</span><strong id="today-stat">0</strong></div>
+      <div class="stat"><span class="muted">Current experiments</span><strong id="today-stat">0</strong></div>
       <div class="stat"><span class="muted">Current mode</span><strong id="mode-stat">Daily</strong></div>
       <p style="font-size:12px;color:var(--muted);margin-top:20px">No account needed. Your progress stays in this browser.</p>
-      <span class="tag">BUILD 0.1 · PLAYABLE PROTOTYPE</span>
+      <span class="tag">BUILD 0.2 · CONTENT EXPANSION</span>
     </aside>
   </main>
   <footer><div class="shell">the rule. / think carefully, test boldly.</div></footer>
@@ -119,16 +119,51 @@
       {id:"doubles",name:"Seeing Double",difficulty:"Easy",kind:"word",rule:"The word contains two identical letters next to each other.",fn:s=>/(.)\1/i.test(s),samples:["Moon","Star","Coffee","Planet"],checks:["Book","House","Letter","Cloud","Balloon","Tiger"]},
       {id:"length",name:"Evenly Matched",difficulty:"Easy",kind:"word",rule:"The word contains an even number of letters.",fn:s=>s.length%2===0,samples:["Tree","Cloud","Moon","River"],checks:["Brick","Stone","Ocean","Pencil","Leaf","Garden"]},
       {id:"ends",name:"The Last Letter",difficulty:"Easy",kind:"word",rule:"The word ends with the letter E.",fn:s=>/e$/i.test(s),samples:["Cake","Toast","Apple","Pear"],checks:["Grape","Melon","Lake","Chair","Pine","Table"]},
-      {id:"odd",name:"Odd One Out",difficulty:"Easy",kind:"number",rule:"The number is odd.",fn:s=>Number(s)%2===1,samples:["7","8","13","20"],checks:["31","44","67","100","3","12"]},
+      {id:"odd",name:"Odd One Out",difficulty:"Easy",kind:"number",rule:"The number is odd.",fn:s=>Math.abs(Number(s)%2)===1,samples:["7","8","13","20"],checks:["31","44","67","100","3","12"]},
       {id:"three",name:"Third Time Lucky",difficulty:"Medium",kind:"number",rule:"The number is divisible by 3.",fn:s=>Number(s)%3===0,samples:["12","10","27","17"],checks:["21","22","54","58","99","82"]},
       {id:"square",name:"Perfect Fit",difficulty:"Medium",kind:"number",rule:"The number is a perfect square.",fn:s=>Number.isInteger(Math.sqrt(Number(s))),samples:["16","18","25","28"],checks:["36","30","49","50","64","70"]},
       {id:"palindrome",name:"Mirror Test",difficulty:"Medium",kind:"word",rule:"The word reads the same forwards and backwards.",fn:s=>s.toLowerCase()===s.toLowerCase().split("").reverse().join(""),samples:["Level","Table","Radar","Rocket"],checks:["Civic","Piano","Kayak","Ocean","Madam","House"]},
       {id:"five",name:"Counting Fingers",difficulty:"Medium",kind:"number",rule:"The number is divisible by 5, but not by 10.",fn:s=>Number(s)%5===0&&Number(s)%10!==0,samples:["15","10","35","40"],checks:["25","30","55","60","75","100"]},
       {id:"vowelcount",name:"Two of a Kind",difficulty:"Hard",kind:"word",rule:"The word has exactly two vowels (A, E, I, O or U).",fn:s=>(s.match(/[aeiou]/gi)||[]).length===2,samples:["Planet","Tree","Tiger","Sun"],checks:["Robot","Cloud","Melon","Apple","Stone","Banana"]}
     ];
+
+    const words="Apple Banana Orange Grape Lemon Tiger Moon Star Coffee Planet Tree Cloud River Cake Toast Pear Eagle Umbrella Igloo Book House Letter Balloon Brick Stone Ocean Pencil Leaf Garden Melon Lake Chair Pine Table Level Radar Rocket Civic Piano Kayak Madam Robot Sun Train Zebra Quartz Rhythm Queue Alaska Alphabet Abacus Echo Onion Island Unique Yellow Window Willow Cactus Desert Forest Mountain Bridge Castle Dragon Crystal Silver Golden Purple Violet Indigo Orange Red Blue Green Black White Brown Pink Peach Mango Papaya Coconut Avocado Strawberry Raspberry Blackberry Watermelon Pineapple Apricot Plum Kiwi Fig Date Olive Tomato Potato Carrot Pepper Garlic Ginger Basil Mint Sage Rosemary Thyme Cinnamon Vanilla Chocolate Sugar Salt Bread Butter Cheese Milk Honey Water Juice Tea Soda Cookie Muffin Donut Waffle Pancake Pizza Pasta Rice Noodle Soup Salad Sandwich Falcon Eagle Owl Robin Raven Crow Swan Goose Duck Penguin Parrot Sparrow Rabbit Mouse Horse Zebra Lion Leopard Cheetah Jaguar Panda Koala Whale Dolphin Shark Salmon Trout Octopus Squid Crab Lobster Spider Ant Beetle Butterfly Moth Dragonfly Cricket Grasshopper Snail Slug Worm".split(" ");
+    const nums=Array.from({length:501},(_,i)=>String(i));
+    function add(id,kind,rule,fn,hint,difficulty="Medium"){
+      const pool=kind==="word"?words:nums;
+      const unique=[...new Set(pool)];
+      const yes=unique.filter(fn),no=unique.filter(x=>!fn(x));
+      if(yes.length<5||no.length<5)return;
+      const pick=(arr,n)=>arr[Math.floor(n*(arr.length-1)/5)];
+      const samples=[pick(yes,0),pick(no,0),pick(yes,3),pick(no,3)];
+      const checks=[pick(yes,1),pick(no,1),pick(yes,2),pick(no,2),pick(yes,4),pick(no,4)];
+      if(new Set([...samples,...checks]).size!==10)return;
+      puzzles.push({id,name:"Experiment "+String(puzzles.length+1).padStart(3,"0"),kind,rule,fn,samples,checks,hint,difficulty});
+    }
+    for(const n of [2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]){
+      add("multiple-"+n,"number","The number is divisible by "+n+".",s=>Number(s)%n===0,"Think about division.",n<8?"Easy":"Medium");
+    }
+    for(const n of [3,4,5,6,7,8,9,10,11]){
+      add("letters-"+n,"word","The word contains exactly "+n+" letters.",s=>s.length===n,"Count the letters.","Easy");
+    }
+    for(const letter of "aeioubcdfghlmnprstwy"){
+      add("contains-"+letter,"word","The word contains the letter "+letter.toUpperCase()+".",s=>s.toLowerCase().includes(letter),"Look at individual letters.","Easy");
+    }
+    for(const n of [1,2,3,4,5,6,7,8,9]){
+      add("digitsum-"+n,"number","The sum of the digits is "+n+".",s=>String(Math.abs(Number(s))).split("").reduce((a,b)=>a+Number(b),0)===n,"Look at the digits separately.","Hard");
+    }
+    for(const n of [1,2,3,4,5,6,7,8,9]){
+      add("lastdigit-"+n,"number","The final digit is "+n+".",s=>Math.abs(Number(s))%10===n,"Look at the end of the number.","Easy");
+    }
+    for(const n of [1,3,4,5]){
+      add("vowels-"+n,"word","The word contains exactly "+n+" vowels.",s=>(s.match(/[aeiou]/gi)||[]).length===n,"Count A, E, I, O and U.","Medium");
+    }
+    add("unique","word","No letter appears twice.",s=>new Set(s.toLowerCase()).size===s.length,"Look for repeated letters.","Hard");
+    add("ascending","number","The digits are in nondecreasing order.",s=>{const a=String(Math.abs(Number(s))).split("");return a.every((v,i)=>!i||v>=a[i-1])},"Compare adjacent digits.","Hard");
+    add("prime","number","The number is prime.",s=>{const n=Number(s);if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true},"Consider factors.","Hard");
     const $=id=>document.getElementById(id);
-    const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"UTC"});
-    const dailyIndex=()=>{const d=Math.floor(Date.now()/86400000);return d%puzzles.length};
+    const today=()=>new Date().toISOString().slice(0,10);
+    const dailyIndex=()=>{const d=Math.floor(Date.now()/86400000);return (d*37)%puzzles.length};
     const storageKey="therule-v01";
     let store;
     try{store=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch{store={}}
@@ -148,20 +183,20 @@
     function start(){
       puzzle=puzzles[mode==="daily"?dailyIndex():freeIndex];
       tests=puzzle.samples.map(value=>({value,ok:puzzle.fn(value)}));step=0;wrong=0;locked=false;complete=false;
-      $("puzzle-name").textContent=puzzle.name;$("difficulty").textContent=puzzle.difficulty;
+      $("puzzle-name").textContent="Experiment "+String(puzzles.indexOf(puzzle)+1).padStart(3,"0");$("difficulty").textContent=puzzle.difficulty;
       $("mode-label").textContent=mode==="daily"?"Daily experiment · "+today():"Unlimited experiment · "+String(freeIndex+1).padStart(3,"0");
       $("guess").placeholder=puzzle.kind==="number"?"Enter a whole number…":"Enter a word…";
       $("guess").value="";$("result").classList.add("hidden");$("play-area").classList.remove("hidden");$("verify").classList.add("hidden");
       $("begin-verify").disabled=false;$("test-form").querySelector("button").disabled=false;$("guess").disabled=false;
       setNotice("");drawExamples();drawStats();
       const saved=store.solved[key()];
-      if(saved){tests=saved.tests;drawExamples();finish(true)}
+      if(saved){tests=saved.tests;wrong=saved.wrong||0;drawExamples();finish(true)}
     }
     function setMode(next){mode=next;$("daily").setAttribute("aria-pressed",String(mode==="daily"));$("unlimited").setAttribute("aria-pressed",String(mode==="unlimited"));start()}
     function nextPuzzle(){if(mode==="daily"){setMode("unlimited")}else{freeIndex=(freeIndex+1)%puzzles.length;start()}}
     function beginVerification(){
       if(complete)return;locked=true;$("verify").classList.remove("hidden");$("begin-verify").disabled=true;
-      $("guess").disabled=true;$("test-form").querySelector("button").disabled=true;step=0;wrong=0;drawCheck();
+      $("guess").disabled=true;$("test-form").querySelector("button").disabled=true;step=0;wrong=0;drawCheck();$("verify-yes").focus();
     }
     function drawCheck(){
       $("verify-progress").textContent="Example "+(step+1)+" of 3";
