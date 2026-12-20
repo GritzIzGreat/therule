@@ -392,6 +392,9 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
  .test-label label{font-size:12px}
  .footrow{grid-template-columns:96px 1fr}
 }
+#account-panel{margin:12px auto 0;text-align:center;font-size:13px;color:var(--ink)}
+#account-panel button{margin:0 4px;background:var(--panel)}
+#account-status{margin:5px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -577,6 +580,7 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
         <div class="result hidden" id="result" role="status"><div class="tiny">PUZZLE COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><p id="ledger"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
       </div>
     </section>
+    <div id="account-panel" hidden><button class="ghost" id="account-signin">Sign in / create account</button><button class="ghost" id="account-sync" hidden>Sync progress</button><button class="ghost" id="account-out" hidden>Sign out</button><p id="account-status" role="status">Optional account · Powered by Puter</p></div>
     <div class="extras" id="extras">
     <button class="side" id="replay-lesson">Play demo</button>
     <details class="side" id="help"><summary>How to play &amp; stats</summary>
@@ -879,7 +883,7 @@ function coach(){
  }
 }
 function render(){
- $('replay-lesson').hidden=!!(store.firstSolve||store.stages||Object.keys(store.solved).length)
+ $('replay-lesson').hidden=!!(store.firstSolve||(!store.cloudImported&&(store.stages||Object.keys(store.solved).length)))
  coach()
  const done=!!(r.win||r.lost), proof=!!r.proof
  hide('play-area',done);hide('result',!done);hide('verify',!proof)
@@ -1131,7 +1135,7 @@ $('replay-lesson').onclick=()=>{
 }
 // A saved board can exist before the first interaction. Only an explicit
 // finish or skip closes onboarding, including on a shared puzzle URL.
-const hasLocalSolve=()=>!!(store.firstSolve||store.stages||Object.keys(store.solved).length)
+const hasLocalSolve=()=>!!(store.firstSolve||(!store.cloudImported&&(store.stages||Object.keys(store.solved).length)))
 const offerLesson=!hasLocalSolve()&&!['completed','skipped'].includes(store.demoStatus)
 const link=/^v1-(\d{1,3})-(\d{1,3})$/.exec(new URLSearchParams(location.search).get('play'))
 if(link&&all[+link[1]]&&+link[2]<=100){friend=+link[1];target=+link[2];start('challenge')}
@@ -1139,4 +1143,34 @@ else start(new URLSearchParams(location.search).get('mode')==='gauntlet'?'gauntl
 
 if(offerLesson)lesson(1)
 })();
+</script>
+<script src="https://js.puter.com/v2/" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id), panel=el('account-panel'), status=el('account-status');
+ const key='therule-v01', cloud='therule-progress-v1';
+ panel.hidden=false;
+ const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
+ let busy=false;
+ const signed=()=>!!window.puter?.auth?.isSignedIn();
+ function show(){const yes=signed();el('account-signin').hidden=yes;el('account-sync').hidden=!yes;el('account-out').hidden=!yes;}
+ async function sync(){
+   if(busy)return;busy=true;status.textContent='Syncing…';
+   try{
+     const remote=await puter.kv.get(cloud);
+     const other=remote?(typeof remote==='string'?JSON.parse(remote):remote):{};
+     const local=read();
+     const solved={...other.solved,...local.solved};
+     const merged={...local,cloudImported:true,firstSolve:!!(local.firstSolve||(!local.cloudImported&&(local.stages||Object.keys(local.solved||{}).length))),solved,record:Math.max(local.record||0,other.record||0),stages:Math.max(local.stages||0,other.stages||0)};
+     await puter.kv.set(cloud,JSON.stringify({solved,record:merged.record,stages:merged.stages}));
+     if(JSON.stringify(merged)!==JSON.stringify(local)){localStorage.setItem(key,JSON.stringify(merged));location.reload();return;}
+     status.textContent='Progress synced · completed puzzles and records';
+   }catch(e){status.textContent='Sync unavailable. Your progress is still saved on this device.';}
+   finally{busy=false;show();}
+ }
+ el('account-signin').onclick=async()=>{try{if(!window.puter)throw Error();await puter.auth.signIn();show();await sync();}catch(e){status.textContent='Sign-in unavailable. You can keep playing as a guest.';}};
+ el('account-sync').onclick=sync;
+ el('account-out').onclick=async()=>{try{await puter.auth.signOut();show();status.textContent='Signed out · local progress remains on this device.';}catch(e){status.textContent='Could not sign out. Try again.';}};
+ show();
+});
 </script></body></html>
