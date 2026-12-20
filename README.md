@@ -1,24 +1,18 @@
-# the rule.
+# the rule
 
-A browser-based deduction game: test examples, infer a hidden rule, and prove your theory by classifying unseen inputs.
+Open index.html in a browser or serve this folder with python3 -m http.server 8000. Production uses static hosting. No build step, dependencies or API keys.
 
-## Milestone 0.1
+## Field Station 05
 
-- Playable daily and unlimited modes
-- 10 deterministic word/number rules
-- Accepted/rejected feedback and experiment counter
-- Three-question verification to finish a puzzle
-- Browser-local progress and spoiler-free sharing
-- Responsive, keyboard-friendly interface with reduced-motion support
+- Daily rotates through 107 word and number puzzles at midnight UTC. Unlimited allows skipping and keeps drafts by puzzle.
+- Shapes has 12 rules. Tap each of four slots to cycle through circle, triangle, square and diamond, then test the strip.
+- Gauntlet has five rounds and three shared lives. A failed verification costs one life. Return to Gauntlet to resume. The best cumulative score stays in this browser.
+- Each round starts at 100 points. Tests cost 2, the optional hint costs 15 and misses cost 20. Three consecutive correct calls solve a round.
+- The analyser shows the last twelve samples, with accepted high and rejected low. The lamps count correct calls.
+- Share challenge copies a puzzle and target score. The link uses a versioned, zero-based puzzle index, so preserve catalogue order. Gauntlet results link to the mode and runs vary. Share from a hosted URL so friends can open the game.
 
-## Run locally
+Scores and rules are client-side and intended for casual play. Storage is local to the browser. Verification skips tested samples until the pool is exhausted and gives a warning before reusing them.
 
-Open `index.html` in a browser. No dependencies or API keys are required. To test from a local server: `python3 -m http.server 8000` then visit `http://localhost:8000`.
+## Development
 
-## Deployment
-
-This is a static site. Connect the repository to Vercel as an **Other** framework with no build command, or enable GitHub Pages from the `main` branch/root directory.
-
-## Prototype limitations
-
-The first build has just ten puzzles; daily puzzles repeat after ten days. Progress lives in localStorage, and answer logic is visible to users. Multiplayer, accounts, server-side leaderboards, monetization, and anti-cheat are intentionally out of scope.
+Read DESIGN.md before changing UI. Run node test.cjs from the repository root to check the embedded script with a mock DOM. This covers all puzzle completions, duplicate inputs, streaks, saved progress, friend challenges and Gauntlet win/loss paths. Also check layout and interaction in a real browser.
