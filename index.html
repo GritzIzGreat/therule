@@ -341,7 +341,7 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
 #demo-tiles button[aria-pressed=true]{background:#225940;color:white}
 #demo-feedback{margin:8px 0;font-size:14px;color:var(--no)}
 #replay-lesson{color:var(--ink);font-size:13px;font-weight:650;padding:11px 20px;margin-right:8px}
-#dismiss{justify-self:end;padding-inline:12px}
+#dismiss{display:block;margin:6px 0 0 auto;padding-inline:12px;color:#253e38}
 #lesson .lesson-top{min-height:38px}
 #lesson .tiny{color:var(--yes)}
 #lesson #continue.ready{background:var(--lime);color:var(--ink);border-color:transparent}
@@ -522,7 +522,7 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
       <path transform="translate(1.5 0)" d="M19 10L26 9V30Q26 31.7 28 31.8V33H19V31.8Q21 31.7 21 30V13Q21 11.4 19 11.3Z"/>
       <use href="#brand-e" x="-8.5"/>
     </svg>
-  </span></a><button id="dismiss" class="linkbutton" hidden>Skip demo →</button><nav id="modes" class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
+  </span></a><nav id="modes" class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
   <main class="shell">
     <section aria-label="Game">
       <div class="eyebrow" id="mode-label"></div>
@@ -552,6 +552,7 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
         </div>
         <button id="continue" class="primary"></button>
       </section>
+      <button id="dismiss" class="linkbutton" hidden>Skip demo →</button>
       <div class="card" id="board" tabindex="-1">
         <div class="card-heading"><h2 id="puzzle-name">Words</h2><span class="pill" id="difficulty">Easy</span><span class="score" role="status" aria-atomic="true"><span id="score-label">Score</span> <strong id="today-stat">100</strong> / 100</span></div>
         <div class="scoreline" aria-hidden="true"><span id="remaining"></span></div>
@@ -878,6 +879,7 @@ function coach(){
  }
 }
 function render(){
+ $('replay-lesson').hidden=!!(store.firstSolve||store.stages||Object.keys(store.solved).length)
  coach()
  const done=!!(r.win||r.lost), proof=!!r.proof
  hide('play-area',done);hide('result',!done);hide('verify',!proof)
@@ -1121,6 +1123,7 @@ $('continue').onclick=()=>{
 }
 $('dismiss').onclick=leaveLesson
 $('replay-lesson').onclick=()=>{
+ if(hasLocalSolve())return
  $('help').open=false
  lesson(1)
  $('lesson-title').focus({preventScroll:true})
@@ -1128,7 +1131,8 @@ $('replay-lesson').onclick=()=>{
 }
 // A saved board can exist before the first interaction. Only an explicit
 // finish or skip closes onboarding, including on a shared puzzle URL.
-const offerLesson=!['completed','skipped'].includes(store.demoStatus)
+const hasLocalSolve=()=>!!(store.firstSolve||store.stages||Object.keys(store.solved).length)
+const offerLesson=!hasLocalSolve()&&!['completed','skipped'].includes(store.demoStatus)
 const link=/^v1-(\d{1,3})-(\d{1,3})$/.exec(new URLSearchParams(location.search).get('play'))
 if(link&&all[+link[1]]&&+link[2]<=100){friend=+link[1];target=+link[2];start('challenge')}
 else start(new URLSearchParams(location.search).get('mode')==='gauntlet'?'gauntlet':'daily')
