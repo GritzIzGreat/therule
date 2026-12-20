@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
-  <meta name="description" content="The Rule: conduct experiments, discover hidden patterns, prove your theory.">
+  <meta name="description" content="Test examples, find a hidden rule, then pick all the matches.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23153c34%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ddf582%22%20d%3D%22M5%201.5H1.5V5M11%201.5H14.5V5M1.5%2011V14.5H5M14.5%2011V14.5H11%22%2F%3E%3Cpath%20fill%3D%22%23fffdf2%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4%203.5H8.4Q12%203.5%2012%206.1Q12%208%209.8%208.5L12.1%2011.7L13%2012V12.6H10L7.8%209H7V11.7L8%2012V12.6H4V12L5%2011.7V4.4L4%204.1ZM7%204.5V8H8Q9.8%208%209.8%206.2Q9.8%204.5%208%204.5Z%22%2F%3E%3C%2Fsvg%3E">
   <title>The Rule</title>
   <style>
     :root{color-scheme:light;--paper:#f5f2e9;--ink:#272824;--muted:#73756e;--line:#d9d8cf;--lime:#d6ef6d;--yes:#316e51;--no:#a34f47;--panel:#fffdf6}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"DejaVu Sans",sans-serif;-webkit-font-smoothing:antialiased}
     button,input{font:inherit}button,a,input{touch-action:manipulation}button{min-height:44px}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
     :focus-visible{outline:3px solid #547d31;outline-offset:3px}
     .shell{width:min(100% - 40px,1080px);margin:auto}
@@ -82,7 +82,6 @@ input{border-color:#89897e}
 .primary:hover{background:#414539}
 #tiles button:hover,#keys button:hover,.nav button:hover{border-color:#547d31}
 #begin-verify:hover{background:#c6e250}}
-@media(max-width:580px){.header{justify-content:center}.nav{width:100%}.nav button{flex:1;padding:4px;font-size:12px}.logo{font-size:29px}.card{padding:17px}.examples{gap:9px}.sample{padding:9px 6px}.glyph{gap:4px}.footrow .tiny{letter-spacing:.03em}.footrow{gap:5px}#begin-verify{padding:0 9px}.lede{font-size:14px}.inputrow{flex-wrap:wrap}.inputrow input{min-width:130px}.primary{flex:auto}.card-heading{gap:6px}h2{font-size:16px}}
 .valley,.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .balloon,.sun{overflow:visible}
 .valley{z-index:-1;overflow:hidden}
@@ -119,20 +118,6 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 .balloon{left:4%;top:15%;width:8vw}.sun{right:3%;top:14%;width:12vw}
 .lede{max-width:72vw;margin:0 auto 14px}
 }
-@media(max-width:620px){
-.header{flex-direction:column;gap:10px;padding-top:14px}
-.nav{width:100%}.nav button{padding:5px;flex:1;font-size:12px}
-.balloon{top:136px;width:10vw}.sun{top:140px;width:14vw}
-#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{padding:16px}.examples{gap:8px;max-height:190px}.sample{padding:9px 5px;font-size:14px}
-.glyph{gap:3px;font-size:13px}
-.footrow{gap:5px}.footrow .tiny{font-size:10px;letter-spacing:0}
-.primary{padding:10px 13px;flex:0 0 auto}
-.inputrow{flex-wrap:wrap}.verify .primary{font-size:14px}
-#keys:not([hidden]){gap:3px}
-.lede{font-size:13px}
-}
-@media(max-width:370px){.footrow{justify-content:space-around}#begin-verify{flex:auto}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;transform:translateY(7px)}}
 /* Separate altitude, wind and basket motion so the balloon stays upright. */
@@ -221,53 +206,6 @@ button:active:not(:disabled){transform:scale(.97)}
 .extras .side{margin:0}
 .extras .side[open]{order:2}
 #fresh-pack{padding:12px 17px;color:var(--ink);font-size:13px;font-weight:650}
-@media(max-width:620px){
- .shell,main.shell{width:calc(100% - 20px)}
- main.shell{padding:12px 0 calc(30px + env(safe-area-inset-bottom))}
- .header{padding-top:8px;gap:5px}
-
- .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
- .nav button{padding:4px 0;font-size:clamp(11px,3.25vw,13px)}
- h1{font-size:clamp(35px,10vw,46px);margin:4px auto}
- .lede{margin-bottom:10px}
- .card{padding:14px}
- .card-heading{gap:5px;margin-bottom:8px}
- .card-heading h2{font-size:15px}
- .pill{padding:3px 6px}
- .score{gap:3px;font-size:12px}
- #today-stat{font-size:18px}
- .scoreline{margin-bottom:10px}
- .coltitle{margin-bottom:5px}
- .sample{padding:8px;margin-bottom:5px}
- .divider{margin:12px 0}
- #test-form .inputrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
- #guess{min-width:0;width:100%;padding:10px;font-size:16px}
- #keys button{min-height:46px;min-width:44px}
- #test-form .inputrow .primary{width:auto;padding:9px 12px}
- .notice{margin-top:6px;min-height:20px}
- .footrow{gap:6px}
- #begin-verify{padding:0 12px}
- #tiles button{min-height:48px}
- .verify .inputrow{flex-wrap:wrap}
- .result{padding:15px}
- .result h3{font-size:25px}
- .resultactions button{flex:1;padding:10px 6px}
- .extras{gap:6px}
- summary,#fresh-pack{padding:12px 11px;font-size:12px}
- .card:has(.verify:not(.hidden)) .examples{max-height:142px}
-}
-@media(max-width:370px){
- .card{padding:11px}
- .footrow .tiny{display:none}
- .card-heading h2{font-size:14px}
- .score{font-size:11px}
- .sample{padding:7px 4px}
- .verify .primary{padding:9px 10px}
- #test-form .inputrow .primary{font-size:14px;padding:9px}
- #keys svg{width:22px;height:22px}
- #question{font-size:16px}
- .test-label:has(~ .inputrow #keys:not([hidden])) label{font-size:11px}
-}
 /* Both text windows reveal only the space the R and corners have opened. */
 .logo{position:relative;display:block;flex:none;width:44px;height:44px;color:#153c34;--span:0px;--offset:0px;--cut:100%}
 .logo svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
@@ -295,6 +233,148 @@ button:active:not(:disabled){transform:scale(.97)}
 footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-weight:600;text-shadow:0 1px 3px #102e30}
 @media(max-width:980px),(max-height:540px){
  footer{position:static;width:fit-content;margin:0 0 max(10px,env(safe-area-inset-bottom)) 10px;background:#183e3bea;padding:6px 10px;border-radius:10px;font-size:12px}
+}
+
+@media(max-width:620px){
+ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"DejaVu Sans",sans-serif}
+ .shell,main.shell{width:calc(100% - 28px);max-width:500px}
+ .header{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding-top:12px;min-height:0}
+ .logo .lockup{transform:none}
+ .logo::after{inset:0 calc(-1 * var(--span)) 0 0}
+ .header:focus-within .logo:focus-visible,.logo:active{z-index:2}
+ .logo:focus-visible .lockup,.logo:active .lockup{background:#dbe9e4;width:148px;height:44px}
+ @media(hover:hover) and (pointer:fine){
+   .logo:hover{z-index:2}
+   .logo:hover .lockup{background:#dbe9e4;width:148px;height:44px}
+ }
+ .nav{display:grid;grid-template-columns:.8fr 1.19fr 1fr 1.1fr;padding:3px;gap:1px}
+ .nav button{min-width:0;padding:0;font-size:clamp(12px,3.3vw,14px);letter-spacing:-.02em}
+ main.shell{padding:20px 0 18px}
+ .eyebrow{max-width:70%;margin:auto;font-size:11px;letter-spacing:.06em}
+ h1{font-size:clamp(35px,11vw,52px);margin:5px 0 6px}
+ .lede{font-size:14px;line-height:1.35;max-width:100%;margin:0 auto 18px}
+ .valley{background:linear-gradient(#dbe9e4,#fbf3da 45%,#fac68e)}
+ .sky{position:absolute;top:auto;bottom:0;height:85vw;max-height:65%;mask-image:linear-gradient(transparent,#000 42%);-webkit-mask-image:linear-gradient(transparent,#000 42%)}
+ .balloon{width:11vw;max-width:56px;top:88px;left:4%}
+ .sun{width:15vw;max-width:80px;top:88px;right:1%}
+ .card{padding:clamp(14px,4.2vw,22px);border-radius:20px;scroll-margin:10px}
+ .card-heading{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:center;margin-bottom:10px}
+ #puzzle-name{font-size:16px;white-space:nowrap}
+ .pill{padding:3px 8px;font-weight:600}
+ .score{display:block;font-size:12px}
+ #today-stat{font-size:19px;margin-left:3px}
+ .scoreline{margin-bottom:14px}
+ #track:not([hidden]){display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px}
+ #track[hidden]{display:none}
+ .examples{gap:10px;max-height:clamp(158px,24vh,220px)}
+ .coltitle{font-size:11px;margin-bottom:5px;letter-spacing:.055em}
+ .sample{font-size:15px;padding:10px;margin:0 0 6px;line-height:1.35}
+ .sample:last-child{margin:0}
+ .glyph,#tiles .glyph{display:inline-grid;grid-template-columns:repeat(4,1fr);font-size:14px;gap:5px}
+ .divider{margin:15px 0 10px}
+ .test-label{display:grid;grid-template-columns:auto auto 1fr;align-items:center;min-height:30px}
+ .test-label label{font-size:13px}
+ #reset:not([hidden]){margin-block:-7px}
+ #test-form .inputrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #guess{min-width:0;width:100%;padding:12px;font-size:16px;scroll-margin-bottom:90px}
+ #keys:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:4px}
+ #keys button{min-height:48px;padding:0}
+ #keys svg{width:23px;height:23px}
+ .primary{padding:10px 15px;min-height:48px;font-size:15px}
+ .notice{margin:7px 0 0;min-height:21px;font-size:13px}
+ .footrow,.verify .inputrow{display:grid;grid-template-columns:1fr 1.6fr;gap:9px;align-items:stretch}
+ .footrow .tiny{display:none}
+ #begin-verify,#hint,#back,#confirm{min-height:48px;font-size:14px;padding:6px 4px;text-decoration:none;border-radius:10px}
+ #hint,#back{border:1px solid var(--line);background:var(--paper)}
+ .checking .examples{max-height:128px}
+ .checking .notice:empty{display:none}
+ .verify{scroll-margin-bottom:12px}
+ #question{font-size:17px;line-height:1.25}
+ #instructions{font-size:13px;margin-bottom:10px}
+ #tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #tiles button{min-height:48px;padding:10px 5px;font-size:15px}
+ .proofinfo{display:grid;grid-template-columns:auto 1fr;font-size:12px;gap:6px}
+ #cost{text-align:right}
+ .verify .inputrow{grid-template-columns:1fr 1.16fr}
+ .result{padding:16px;margin-top:16px}
+ .result h3{font-size:25px}
+ .resultactions{display:grid;grid-template-columns:1fr;gap:8px}
+ .resultactions button{min-height:46px;font-size:14px}
+ .extras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+ .extras .side{width:100%}
+ .extras .side[open],#fresh-pack[hidden]+details{grid-column:1/-1}
+ .extras .side[open]{padding:0 14px 10px}
+ summary,#fresh-pack{padding:12px 4px;font-size:13px;min-height:44px}
+ footer{background:#173e39;color:#fffdf6;margin:0 0 max(12px,env(safe-area-inset-bottom)) 14px;font-size:11px}
+}
+@media(max-width:370px){
+ .shell,main.shell{width:calc(100% - 20px)}
+ .header{gap:5px}
+ .nav button{font-size:11px}
+ .lede{font-size:13px}
+ .card{padding:12px}
+ .sample{padding:9px 6px;font-size:14px}
+ .glyph,#tiles .glyph{font-size:13px;gap:4px}
+ #test-form .inputrow{gap:5px}
+ #test-form .primary{padding:8px;font-size:14px}
+ #keys:not([hidden]){gap:3px}
+ #begin-verify,#hint,#back,#confirm,summary,#fresh-pack{font-size:12px}
+}
+@media(max-width:620px) and (max-height:720px){
+ main.shell{padding-top:10px}
+ .header{padding-top:6px}
+ .balloon,.sun{top:70px}
+ h1{font-size:36px;margin:2px 0}
+ .lede{margin-bottom:10px}
+ .scoreline{margin-bottom:8px}
+ .sample{padding-block:7px}
+ .divider{margin:10px 0 6px}
+ .notice{min-height:18px;margin-top:5px}
+}
+[hidden]{display:none!important}
+#lesson .examples{max-height:none}
+#lesson mark{background:#cfed82;color:#234630;border-radius:3px}
+.lesson-top{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:44px;margin-bottom:10px}
+#lesson-title{font-size:22px;line-height:1.2;margin-bottom:8px}
+#lesson-title:focus,#question:focus,#board:focus{outline:none}
+#lesson-copy{font-size:15px;line-height:1.5;color:#42463f;margin-bottom:16px}
+#continue{width:100%;background:var(--ink);min-height:48px}
+#demo-test{display:grid;grid-template-columns:1fr auto}
+#demo-test input{width:100%;font-weight:600}
+#demo-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#demo-tiles button{font-size:15px;font-weight:600;background:white;color:var(--ink);border:1px solid #b6b9ac;border-radius:9px;min-height:48px}
+#demo-tiles button[aria-pressed=true]{background:#225940;color:white}
+#demo-feedback{margin:8px 0;font-size:14px;color:var(--no)}
+#replay-lesson{display:block;margin:0 auto 8px}
+@media(max-width:620px){
+ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+ header{flex:none}
+ .header,main.shell{margin:0 auto}
+ footer{margin-top:auto;background:#153c34db;font-size:12px}
+ .valley{position:absolute;height:100vh;height:100svh}
+ .sky{position:fixed;top:auto;bottom:0;pointer-events:none}
+ body{background:linear-gradient(#dbe9e4,#fbf3da 45%,#fac68e) fixed}
+ .valley{background:none;overflow:hidden}
+ #lesson{scroll-margin:10px}
+ .lesson-top{margin:-6px 0 4px}
+ #lesson-title{font-size:20px}
+ #lesson-copy{font-size:15px}
+ .score{white-space:nowrap}
+ #reset:not([hidden]){margin:0;justify-self:end}
+ .test-label{min-height:32px;margin:0 0 6px}
+ .test-label label{font-size:14px}
+ .test-label:has(#reset:not([hidden])){margin-top:-6px}
+ #hint{font-size:13px}
+ #hint{letter-spacing:-.025em}
+ #back,#confirm{font-size:13px}
+ #keys button{min-width:44px}
+ .coltitle{font-size:12px}
+ .footrow{grid-template-columns:minmax(105px,1fr) 1.55fr}
+ #mode-label{max-width:72%;font-size:11px}
+}
+@media(max-width:370px){
+ .test-label label{font-size:12px}
+ .footrow{grid-template-columns:96px 1fr}
 }
 </style>
 </head>
@@ -431,9 +511,33 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
     <section aria-label="Game">
       <div class="eyebrow" id="mode-label"></div>
       <h1>Find the <em>rule</em></h1>
-      <p class="lede" id="intro">Test an idea. What do the accepted examples have in common?</p>
-      <div class="card">
-        <div class="card-heading"><h2 id="puzzle-name">Experiment</h2><span class="pill" id="difficulty">Easy</span><span class="score" role="status" aria-atomic="true"><span id="score-label">Score</span> <strong id="today-stat">100</strong> / 100</span></div>
+      <p class="lede" id="intro">What do the accepted examples share?</p>
+      <section class="card" id="lesson" aria-label="Practice round" hidden>
+        <div class="lesson-top"><span class="tiny" id="lesson-progress"></span><button id="dismiss" class="linkbutton">Skip tutorial</button></div>
+        <div class="examples">
+          <div><p class="coltitle yes">● ACCEPTED</p>
+            <div class="sample yes" id="tree" hidden>Tr<mark>ee</mark></div>
+            <div class="sample yes">M<mark>oo</mark>n</div><div class="sample yes">B<mark>oo</mark>k</div>
+          </div>
+          <div><p class="coltitle no">● REJECTED</p>
+            <div class="sample no">Star</div><div class="sample no">Leaf</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <h2 id="lesson-title" tabindex="-1"></h2>
+        <p id="lesson-copy"></p>
+        <div id="demo-test" class="inputrow" hidden>
+          <input readonly value="Tree" aria-label="Practice word">
+          <button id="demo-submit" class="primary">Test →</button>
+        </div>
+        <div id="demo-picks" hidden>
+          <div id="demo-tiles" role="group" aria-labelledby="lesson-title"></div>
+          <p id="demo-feedback" role="status"></p>
+        </div>
+        <button id="continue" class="primary"></button>
+      </section>
+      <div class="card" id="board" tabindex="-1">
+        <div class="card-heading"><h2 id="puzzle-name">Words</h2><span class="pill" id="difficulty">Easy</span><span class="score" role="status" aria-atomic="true"><span id="score-label">Score</span> <strong id="today-stat">100</strong> / 100</span></div>
         <div class="scoreline" aria-hidden="true"><span id="remaining"></span></div>
         <div id="track" hidden></div><div class="examples">
           <section><p class="coltitle yes">● ACCEPTED</p><div id="accepted" aria-live="polite"></div></section>
@@ -441,7 +545,7 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
         </div>
         <div id="play-area">
           <div class="divider"></div>
-          <form id="test-form"><div class="test-label"><label for="guess">Run an experiment</label><span id="test-price">−2 pts</span><button type="button" class="linkbutton" id="reset">Skip ↗</button></div><div class="inputrow"><div id="keys" hidden></div><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit" aria-describedby="test-price">Test →</button></div></form>
+          <form id="test-form"><div class="test-label"><label for="guess">Test an idea</label><span id="test-price">−2 pts</span><button type="button" class="linkbutton" id="reset">Skip ↗</button></div><div class="inputrow"><div id="keys" hidden></div><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit" aria-describedby="test-price">Test →</button></div></form>
           <div id="clue" role="status" hidden></div><p class="notice" id="notice" role="status" aria-live="polite"></p>
           <div class="footrow"><span class="tiny"><span id="count">0</span> tests</span><button class="linkbutton" id="hint">Hint · −15</button><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
@@ -452,11 +556,11 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
             <div class="inputrow"><button class="linkbutton" id="back">← Keep testing</button><button class="primary" id="confirm" aria-describedby="cost" disabled>Check answer</button></div>
           </div>
         </div>
-        <div class="result hidden" id="result" role="status"><div class="tiny">EXPERIMENT COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><p id="ledger"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
+        <div class="result hidden" id="result" role="status"><div class="tiny">PUZZLE COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><p id="ledger"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
       </div>
     </section>
-    <div class="extras"><button class="side" id="fresh-pack">24 new puzzles</button>
-    <details class="side"><summary>How to play &amp; stats</summary>
+    <div class="extras" id="extras"><button class="side" id="fresh-pack">24 new puzzles</button>
+    <details class="side" id="help"><summary>How to play &amp; stats</summary><button class="linkbutton" id="replay-lesson">Try the guided tutorial</button>
       <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples. You start each puzzle with 100 points. A higher score wins a challenge.</span></div>
       <div class="step"><span class="number">02</span><span>Each new test costs 2 points and a hint costs 15. You can keep playing at zero.</span></div>
       <div class="step"><span class="number">03</span><span>Choose “I know the rule” and select every tile that belongs in Accepted. Leave the others blank. A miss costs 20 points.</span></div>
@@ -496,7 +600,7 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
       const samples=[pick(yes,0),pick(no,0),pick(yes,3),pick(no,3)];
       const checks=[pick(yes,1),pick(no,1),pick(yes,2),pick(no,2),pick(yes,4),pick(no,4)];
       if(new Set([...samples,...checks]).size!==10)return;
-      puzzles.push({id,name:"Experiment "+String(puzzles.length+1).padStart(3,"0"),kind,rule,fn,samples,checks,hint,difficulty});
+      puzzles.push({id,kind,rule,fn,samples,checks,hint,difficulty});
     }
     for(const n of [2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]){
       add("multiple-"+n,"number","The number is divisible by "+n+".",s=>Number(s)%n===0,"Think about division.",n<8?"Easy":"Medium");
@@ -520,6 +624,10 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
     add("ascending","number","The digits are in nondecreasing order.",s=>{const a=String(Math.abs(Number(s))).split("");return a.every((v,i)=>!i||v>=a[i-1])},"Compare adjacent digits.","Hard");
     add("prime","number","The number is prime.",s=>{const n=Number(s);if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true},"Consider factors.","Hard");
     const $=id=>document.getElementById(id);
+function replaceContent(el,...children){
+ if(el.replaceChildren)el.replaceChildren(...children)
+ else{el.textContent='';el.append(...children)}
+}
 const shapes=['circle','triangle','square','diamond']
 const forms=['<circle cx="12" cy="12" r="10"/>','<path d="M12 1L23 22H1Z"/>','<rect x="2" y="2" width="20" height="20" rx="2"/>','<path d="M12 0L24 12L12 24L0 12Z"/>']
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+forms[n]+'</svg>'
@@ -567,14 +675,14 @@ function expand(id,kind,difficulty,rule,hint,examples,fn){
  all.push(q)
  ;(kind==='shape'?visuals:puzzles).push(q)
 }
-expand('bookends','word','Easy','The first and last letters match.','Read just the edges.','Window Winter Alaska Tiger',s=>s[0]===s.at(-1))
+expand('bookends','word','Easy','The first and last letters match.','Read just the edges.','Window Winter Alaska Tiger',s=>s[0]===s[s.length-1])
 expand('tail','word','Easy','The last letter is a vowel.','Look at the last sound, then the last letter.','Piano Planet Kiwi Rabbit',s=>/[aeiou]$/.test(s))
 expand('twins','word','Medium','Two vowels sit next to each other.','Look for neighbours from A, E, I, O and U.','Cloud Planet Tea Table',s=>/[aeiou]{2}/.test(s))
 expand('balance','word','Medium','Exactly half the letters are vowels.','Compare the number of vowels with the other letters.','Moon Sun Banana Apple',s=>2*vowelCount(s)===s.length)
 expand('one-repeat','word','Hard','One letter appears twice and the rest appear once.','Cross out each repeated letter after its first appearance.','Apple Banana River Cloud',s=>unique(s)===s.length-1)
 expand('middle','word','Medium','There is one middle letter and it is a vowel.','Ignore the outside letters in pairs.','Stone Apple Sun Tree',s=>s.length%2===1&&/[aeiou]/.test(s[(s.length-1)/2]))
 expand('cluster','word','Hard','Three or more consonants sit together. Y counts as a consonant.','Look for long stretches without A, E, I, O or U.','Strawberry Orange Rhythm Tree',s=>/[^aeiou]{3}/.test(s))
-expand('early','word','Easy','The first letter comes before the last in the alphabet.','Compare the alphabet positions of the two ends.','Apple Zebra Book Sun',s=>s[0]<s.at(-1))
+expand('early','word','Easy','The first letter comes before the last in the alphabet.','Compare the alphabet positions of the two ends.','Apple Zebra Book Sun',s=>s[0]<s[s.length-1])
 expand('mirror','number','Easy','The digits read the same backwards.','Try reversing the digits.','121 123 44 45',s=>s===[...s].reverse().join(''))
 expand('zero','number','Easy','The number contains a zero.','Try moving a zero around.','103 133 40 47',s=>s.includes('0'))
 expand('odd-digits','number','Medium','Every digit is odd.','Check each digit separately.','135 123 77 87',s=>/^[13579]+$/.test(s))
@@ -597,13 +705,12 @@ const pools={word:lexicon,number:nums,shape:patterns}
 const tips=['Look at the first letter.','Compare neighbours.','Count letters and try pairs.','Check the ending.','Try consecutive numbers.','Think about division.','Try multiplying a number by itself.','Read backwards.','Look at the last digit.','Count A, E, I, O and U.']
 const day=()=>Math.floor(Date.now()/86400000)
 const date=d=>new Date(d*86400000).toISOString().slice(0,10)
-const code=i=>String(i+1).padStart(3,'0')
 const storageKey='therule-v01'
 let store={}
 try{store=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
 if(typeof store!=='object')store={}
-store.solved??={}
-store.drafts??={}
+store.solved=store.solved??{}
+store.drafts=store.drafts??{}
 function save(){
  try{localStorage.setItem(storageKey,JSON.stringify(store))}
  catch{document.querySelector('.side>p').textContent='Storage unavailable. Progress lasts for this session.'}
@@ -661,7 +768,7 @@ $('fresh-pack').onclick=()=>{
  const last=all[store.packIndex]
  if(last&&expansion.includes(last)&&(store.drafts['free:'+last.id]||store.drafts['replay:'+last.id]))start('pack')
  else nextPack()
- document.querySelector('.card').scrollIntoView({block:'nearest'})
+ $('board').scrollIntoView({block:'nearest'})
 }
 const normal=x=>x.toLowerCase()
 function pickProof(p,r){
@@ -681,7 +788,7 @@ function updateProof(){
 }
 function showProof(){
  text('items',{word:'words',number:'numbers',shape:'patterns'}[p.kind])
- $('tiles').replaceChildren()
+ replaceContent($('tiles'))
  r.proof.forEach((x,i)=>{
    const b=document.createElement('button')
    display(b,x)
@@ -717,10 +824,10 @@ function display(el,value){
  span.setAttribute('role','img')
  span.setAttribute('aria-label',[...value].map(c=>shapes[c]).join(', '))
  span.innerHTML=[...value].map(icon).join('')
- el.replaceChildren(span)
+ replaceContent(el,span)
 }
 function edit(){
- $('keys').replaceChildren()
+ replaceContent($('keys'))
  slots.forEach((n,i)=>{
    const b=document.createElement('button')
    b.type='button'
@@ -749,10 +856,10 @@ function stats(){
 
 }
 function log(fresh=false){
- $('accepted').replaceChildren();$('rejected').replaceChildren()
+ replaceContent($('accepted'));replaceContent($('rejected'))
  for(const t of r.tests){
    const el=document.createElement('div')
-   el.className='sample '+(t.ok?'yes':'no')+(fresh&&t===r.tests.at(-1)?' fresh':'')
+   el.className='sample '+(t.ok?'yes':'no')+(fresh&&t===r.tests[r.tests.length-1]?' fresh':'')
    display(el,t.value);$(t.ok?'accepted':'rejected').prepend(el)
  }
  document.querySelector('.examples').scrollTop=0
@@ -762,6 +869,7 @@ function notice(s,bad=false){text('notice',s);$('notice').className='notice'+(ba
 function render(){
  const done=!!(r.win||r.lost), proof=!!r.proof
  hide('play-area',done);hide('result',!done);hide('verify',!proof)
+ $('board').classList.toggle('checking',proof)
  hide('test-form',proof);document.querySelector('.footrow').hidden=proof
  document.querySelector('.footrow').classList.toggle('hidden',proof)
  $('hint').disabled=!!r.hints
@@ -770,7 +878,7 @@ function render(){
  $('reset').hidden=done||proof||!['visual','unlimited','pack'].includes(mode)||(mode==='pack'&&packLeft().length===1)
  if(isRun()){
    $('track').innerHTML=run.ids.map((_,i)=>'<i class="'+(i<run.step||i===run.step&&r.win?'done':i===run.step?'now':'')+'"></i>').join('')
-   text('mode-label','Gauntlet · '+(run.step+1)+'/5 · '+run.lives+' lives · '+run.total+' banked')
+   text('mode-label','Round '+(run.step+1)+'/5 · '+run.lives+(run.lives===1?' life':' lives')+' · '+run.total+' pts')
  }
  if(proof)showProof()
  if(done){
@@ -791,36 +899,37 @@ function render(){
  stats();save()
 }
 function start(next){
+ if(lessonStep)endLesson()
  mode=next;stamp=day()
- if(isRun())run=store.run??=newRun()
+ if(isRun())run=(store.run=store.run??newRun())
  idx=mode==='daily'?stamp*37%dailyCount:mode==='pack'?store.packIndex:mode==='visual'?all.indexOf(visuals[store.shapeIndex||0]):mode==='challenge'?friend:isRun()?run.ids[run.step]:all.indexOf(puzzles[store.freeIndex||0])
  p=all[idx]
  key=mode==='daily'?date(stamp)+':'+p.id:mode==='challenge'?'friend:'+idx+':'+target:'free:'+p.id
  const blank=()=>({tests:p.samples.map(value=>({value,ok:p.fn(value)})),seen:[],wrong:0,hints:0})
  if(['visual','unlimited'].includes(mode)&&store.replay===p.id)key='replay:'+p.id
  if(mode==='pack'&&store.solved[key])key='replay:'+p.id
- if(isRun())r=run.round??=blank()
+ if(isRun())r=(run.round=run.round??blank())
  else if(store.solved[key])r={...store.solved[key],win:true,hints:store.solved[key].hints||0}
- else r=store.drafts[key]??=blank()
+ else r=(store.drafts[key]=store.drafts[key]??blank())
  if(r.proof?.length===3)r.proof=null
- r.seen??=[]
+ r.seen=r.seen??[]
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(mode===b.id))
  text('mode-label',labels[mode]+' · '+(mode==='daily'?date(stamp):mode==='pack'?(24-packLeft().length)+'/24 solved':mode==='challenge'?'Beat '+target+' points':p.kind==='shape'?'Visual logic':'Free play'))
- text('puzzle-name','Experiment '+code(idx));text('difficulty',p.difficulty)
+ text('puzzle-name',{word:'Words',number:'Numbers',shape:'Shapes'}[p.kind]);text('difficulty',p.difficulty)
  const shape=p.kind==='shape'
  $('keys').hidden=!shape;$('guess').hidden=shape;$('guess').disabled=shape
  $('guess').value='';$('guess').placeholder=p.kind==='number'?'Enter an integer…':'Enter a word…'
  $('guess').enterKeyHint='go'
  $('guess').inputMode=p.kind==='number'?'numeric':'text'
- document.querySelector('label').textContent=shape?'Tap to change shapes':'Test an idea'
+ document.querySelector('label').textContent=shape?'Your pattern':'Test an idea'
  document.querySelector('label').htmlFor=shape?'':'guess'
  slots=[0,1,2,3];if(shape)edit()
  $('track').hidden=!isRun();$('fallback').hidden=true
- text('intro',isRun()?'Five rules. Three lives. Each wrong call costs a life.':'Test an idea. What do the accepted examples have in common?')
+ text('intro',isRun()?'Five rules. Each miss costs a life.':shape?'Tap a shape to change it, then test the row.':p.kind==='word'?'What do the accepted words share?':'What do the accepted numbers share?')
  notice('');log();render()
 }
 function advance(){
- if(mode==='pack'){nextPack();document.querySelector('.card').scrollIntoView({block:'nearest'});return}
+ if(mode==='pack'){nextPack();$('board').scrollIntoView({block:'nearest'});return}
  if(mode==='challenge'&&location.protocol!=='file:')history.replaceState(null,'',location.pathname)
  if(isRun()){
    if(r.lost||run.step===4)store.run=newRun()
@@ -840,7 +949,7 @@ function advance(){
    store.replay=candidates.length?null:q.id
    start(shape?'visual':'unlimited')
  }
- document.querySelector('.card').scrollIntoView({block:'nearest'})
+ $('board').scrollIntoView({block:'nearest'})
 }
 $('test-form').onsubmit=e=>{
  e.preventDefault()
@@ -868,8 +977,9 @@ $('begin-verify').onclick=()=>{
    notice('You’ve used up the fresh examples. Some may repeat.')
  }
  delete r.pending
- r.selected??=[]
- render();$('question').focus()
+ r.selected=r.selected??[]
+ render();$('question').focus({preventScroll:true})
+ if(typeof matchMedia==='function'&&matchMedia('(max-width: 620px)').matches)$('verify').scrollIntoView({block:'nearest'})
 }
 function back(){
  r.proof=null;render();$('begin-verify').focus()
@@ -907,14 +1017,98 @@ $('share').onclick=async()=>{
  url.search='';url.hash=''
  if(isRun())url.searchParams.set('mode','gauntlet')
  else url.searchParams.set('play','v1-'+idx+'-'+score(r))
- const summary=isRun()?'Gauntlet · '+run.total+'/500 · '+(run.step+Number(!!r.win))+'/5 cleared':'Experiment '+code(idx)+' · '+score(r)+'/100\n'+(r.tests.length-4)+' tests · '+r.wrong+' misses · '+r.hints+' hints'
+ const summary=isRun()?'Gauntlet · '+run.total+'/500 · '+(run.step+Number(!!r.win))+'/5 cleared':$('puzzle-name').textContent+' · '+score(r)+'/100\n'+(r.tests.length-4)+' tests · '+r.wrong+' misses · '+r.hints+' hints'
  const msg='[ the rule ]  '+summary+'\nCan you beat me?\n'+url.href
  try{await navigator.clipboard.writeText(msg);text('share','Copied ✓')}
  catch{$('fallback').hidden=false;$('fallback').value=msg;$('fallback').select()}
 }
+// The practice board never writes tests, scores or answers to a real puzzle.
+let lessonStep=0
+const practiceWords=['Fish','Ball','Egg','Kite']
+const selectedWords=new Set()
+function endLesson(){
+ $('lesson').hidden=true
+ $('board').hidden=false
+ $('extras').hidden=false
+ lessonStep=0
+ store.learned=true
+ save()
+}
+function leaveLesson(){
+ endLesson()
+ start(mode)
+ $('board').focus({preventScroll:true})
+ $('board').scrollIntoView({block:'nearest'})
+}
+function lesson(n){
+ lessonStep=n
+ $('lesson').hidden=false
+ $('board').hidden=true
+ $('extras').hidden=true
+ text('mode-label','Practice · No points at stake')
+ text('intro','One hidden rule decides what gets accepted.')
+ text('lesson-progress',n===4?'Practice complete':'Step '+n+' of 3')
+ $('tree').hidden=n<3
+ $('demo-test').hidden=n!==2
+ $('demo-picks').hidden=n!==3
+ $('continue').hidden=n===2
+ $('continue').disabled=false
+ $('dismiss').hidden=n===4
+ const steps=[
+   ['Spot the pattern','Accepted words fit the rule. Rejected words don’t. Moon and Book both have OO. Would another double letter work?', 'Try an example →'],
+   ['Test your idea','Tree has two E’s together. Tap Test to see if the rule accepts it.', ''],
+   ['Tree fits! Now pick the matches','Select every word with two identical letters side by side. Leave the others blank.', 'Check answer'],
+   ['You found the rule!','Ball and Egg fit because of LL and GG. Now find the hidden rule in your puzzle. Test your own ideas, then tap “I know the rule” and pick every match from eight tiles.',mode==='daily'&&!r.win?'Play today’s puzzle →':'Back to game →']
+ ]
+ const [title,copy,action]=steps[n-1]
+ text('lesson-title',title);text('lesson-copy',copy);text('continue',action)
+ if(n===3){
+   selectedWords.clear()
+   replaceContent($('demo-tiles'))
+   text('demo-feedback','')
+   $('continue').disabled=true
+   for(const word of practiceWords){
+     const b=document.createElement('button')
+     b.textContent=word
+     b.setAttribute('aria-pressed','false')
+     b.onclick=()=>{
+       if(selectedWords.has(word))selectedWords.delete(word)
+       else selectedWords.add(word)
+       b.setAttribute('aria-pressed',String(selectedWords.has(word)))
+       $('continue').disabled=!selectedWords.size
+       text('demo-feedback','')
+     }
+     $('demo-tiles').append(b)
+   }
+ }
+ if(n!==1){
+   $('lesson-title').focus({preventScroll:true})
+   $('lesson').scrollIntoView({block:'nearest'})
+ }
+}
+$('demo-submit').onclick=()=>lesson(3)
+$('continue').onclick=()=>{
+ if(lessonStep===4)return leaveLesson()
+ if(lessonStep===3){
+   if(!selectedWords.size)return
+   const wrong=[...selectedWords].find(w=>!/(.)\1/.test(w))
+   if(wrong)return text('demo-feedback',wrong+' has no double letters. Tap it again to remove it.')
+   if(selectedWords.size!==2)return text('demo-feedback','One more fits. Look for '+(selectedWords.has('Egg')?'LL.':'GG.'))
+ }
+ lesson(lessonStep+1)
+}
+$('dismiss').onclick=leaveLesson
+$('replay-lesson').onclick=()=>{
+ $('help').open=false
+ lesson(1)
+ $('lesson-title').focus({preventScroll:true})
+ $('lesson').scrollIntoView({block:'nearest'})
+}
+const offerLesson=!store.learned&&!Object.keys(store.drafts).length&&!Object.keys(store.solved).length&&!store.run
 const link=/^v1-(\d{1,3})-(\d{1,3})$/.exec(new URLSearchParams(location.search).get('play'))
 if(link&&all[+link[1]]&&+link[2]<=100){friend=+link[1];target=+link[2];start('challenge')}
 else start(new URLSearchParams(location.search).get('mode')==='gauntlet'?'gauntlet':'daily')
 
+if(offerLesson&&mode==='daily')lesson(1)
 })();
 </script></body></html>
