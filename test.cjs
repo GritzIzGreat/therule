@@ -133,38 +133,27 @@ for(const kind of ['word','number','shape']){
 for(const p of added){
  assert.deepEqual(p.samples.map(p.fn),[true,false,true,false],p.id)
 }
-let progress={}
-ui=launch(undefined,progress)
-click('fresh-pack')
-const current=snapshot().idx
-assert(current>=119)
-click('hint')
-assert.equal(ui['today-stat'].textContent,85)
-click('begin-verify')
-ui.tiles.children[0].onclick()
-ui=launch(undefined,progress)
-click('fresh-pack')
-assert.equal(snapshot().idx,current)
-assert.equal(ui.picked.textContent,'1 selected')
-ui.tiles.children[0].onclick()
-answer()
-const seen=new Set([current])
-for(let i=1;i<24;i++){
- click('next')
- assert(!seen.has(snapshot().idx))
- seen.add(snapshot().idx)
- assert.equal(ui['today-stat'].textContent,100)
- solve()
+assert(!html.includes('fresh-pack'))
+for(const [mode,field,first,count] of [['unlimited','freeIndex',107,16],['visual','shapeIndex',12,8]]){
+ for(let i=0;i<count;i++){
+   const progress={'therule-v01':JSON.stringify({[field]:first+i})}
+   ui=launch(undefined,progress)
+   click(mode)
+   assert(added.some(q=>q.id===snapshot().p.id))
+   const current=snapshot().idx
+   click('hint')
+   click('begin-verify')
+   ui.tiles.children[0].onclick()
+   ui=launch(undefined,progress)
+   click(mode)
+   assert.equal(ui.picked.textContent,'1 selected')
+   ui.tiles.children[0].onclick()
+   answer()
+   click('share')
+   ui=launch(shared.split('\n').at(-1))
+   assert.equal(snapshot().idx,current)
+ }
 }
-assert.equal(ui['#result h3'].textContent,'All 24 rules solved!')
-click('share')
-ui=launch(shared.split('\n').at(-1))
-assert(seen.has(snapshot().idx))
-assert.equal(snapshot().mode,'challenge')
-ui=launch(undefined,progress)
-click('fresh-pack')
-assert(!snapshot().r.win)
-solve()
 ui=launch('https://example.test/?play=v1-0-75')
 assert.equal(ui['today-stat'].textContent,100)
 for(const input of ['?','Apple']){
@@ -187,7 +176,7 @@ assert.equal(ui['test-price'].textContent,'Free')
 solve()
 assert.equal(ui['today-stat'].textContent,0)
 assert.match(ui.ledger.textContent,/Score stops at 0/)
-console.log('New pack, resume, replay, score display, floor and puzzle links passed')
+console.log('Expanded catalogue, resume, score display, floor and puzzle links passed')
 
 const {varyScene}=snapshot()
 for(const [name,keys] of Object.entries({wind:2,altitude:3,flight:3,pass:1,coast:2,breeze:2,drift:0,swing:0,sparkle:0})){
