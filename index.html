@@ -131,7 +131,7 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 #keys:not([hidden]){gap:3px}
 .lede{font-size:13px}
 }
-@media(max-width:370px){.inputrow:has(#keys:not([hidden])) .primary{width:100%}.footrow{justify-content:space-around}#begin-verify{flex:auto}}
+@media(max-width:370px){.footrow{justify-content:space-around}#begin-verify{flex:auto}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;transform:translateY(7px)}}
 /* Separate altitude, wind and basket motion so the balloon stays upright. */
@@ -203,6 +203,69 @@ button:active:not(:disabled){transform:scale(.97)}
 @media(max-height:650px) and (min-width:621px){.header{min-height:59px}h1{font-size:42px}.lede{margin-bottom:10px}.card{padding:17px}}
 .valley.paused *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
+.card-heading{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.score{display:flex;align-items:baseline;gap:4px;margin-left:auto;white-space:nowrap;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#today-stat{font-size:21px;color:var(--yes);line-height:1.15}
+.scoreline{height:4px;border-radius:4px;background:#e6e7db;margin-bottom:16px;overflow:hidden}
+#remaining{display:block;height:100%;background:#52845f;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){#remaining{transition:transform .24s cubic-bezier(.2,.8,.3,1)}}
+.test-label{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.test-label label{margin:0}
+#test-price{font-size:12px;font-weight:600;color:var(--muted)}
+#reset{min-width:48px}
+#reset:not([hidden]){margin-block:-12px}
+#ledger{font-size:13px;margin:0 0 14px;font-variant-numeric:tabular-nums}
+.extras{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.extras .side{margin:0}
+.extras .side[open]{order:2}
+#fresh-pack{padding:12px 17px;color:var(--ink);font-size:13px;font-weight:650}
+@media(max-width:620px){
+ .shell,main.shell{width:calc(100% - 20px)}
+ main.shell{padding:12px 0 calc(30px + env(safe-area-inset-bottom))}
+ .header{padding-top:8px;gap:5px}
+ .logo{min-height:44px}
+ .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .nav button{padding:4px 0;font-size:clamp(11px,3.25vw,13px)}
+ h1{font-size:clamp(35px,10vw,46px);margin:4px auto}
+ .lede{margin-bottom:10px}
+ .card{padding:14px}
+ .card-heading{gap:5px;margin-bottom:8px}
+ .card-heading h2{font-size:15px}
+ .pill{padding:3px 6px}
+ .score{gap:3px;font-size:12px}
+ #today-stat{font-size:18px}
+ .scoreline{margin-bottom:10px}
+ .coltitle{margin-bottom:5px}
+ .sample{padding:8px;margin-bottom:5px}
+ .divider{margin:12px 0}
+ #test-form .inputrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ #guess{min-width:0;width:100%;padding:10px;font-size:16px}
+ #keys button{min-height:46px;min-width:44px}
+ #test-form .inputrow .primary{width:auto;padding:9px 12px}
+ .notice{margin-top:6px;min-height:20px}
+ .footrow{gap:6px}
+ #begin-verify{padding:0 12px}
+ #tiles button{min-height:48px}
+ .verify .inputrow{flex-wrap:wrap}
+ .result{padding:15px}
+ .result h3{font-size:25px}
+ .resultactions button{flex:1;padding:10px 6px}
+ .extras{gap:6px}
+ summary,#fresh-pack{padding:12px 11px;font-size:12px}
+ .card:has(.verify:not(.hidden)) .examples{max-height:142px}
+}
+@media(max-width:370px){
+ .card{padding:11px}
+ .footrow .tiny{display:none}
+ .card-heading h2{font-size:14px}
+ .score{font-size:11px}
+ .sample{padding:7px 4px}
+ .verify .primary{padding:9px 10px}
+ #test-form .inputrow .primary{font-size:14px;padding:9px}
+ #keys svg{width:22px;height:22px}
+ #question{font-size:16px}
+ .test-label:has(~ .inputrow #keys:not([hidden])) label{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -321,14 +384,15 @@ button:active:not(:disabled){transform:scale(.97)}
       <h1>Find the <em>rule</em></h1>
       <p class="lede" id="intro">Test an idea. What do the accepted examples have in common?</p>
       <div class="card">
-        <div class="card-heading"><h2 id="puzzle-name">Experiment</h2><span class="pill" id="difficulty">Easy</span><button class="linkbutton" id="reset">Skip ↗</button></div>
+        <div class="card-heading"><h2 id="puzzle-name">Experiment</h2><span class="pill" id="difficulty">Easy</span><span class="score" role="status" aria-atomic="true"><span id="score-label">Score</span> <strong id="today-stat">100</strong> / 100</span></div>
+        <div class="scoreline" aria-hidden="true"><span id="remaining"></span></div>
         <div id="track" hidden></div><div class="examples">
           <section><p class="coltitle yes">● ACCEPTED</p><div id="accepted" aria-live="polite"></div></section>
           <section><p class="coltitle no">● REJECTED</p><div id="rejected" aria-live="polite"></div></section>
         </div>
         <div id="play-area">
           <div class="divider"></div>
-          <form id="test-form"><label for="guess">Run an experiment</label><div class="inputrow"><div id="keys" hidden></div><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit">Test →</button></div></form>
+          <form id="test-form"><div class="test-label"><label for="guess">Run an experiment</label><span id="test-price">−2 pts</span><button type="button" class="linkbutton" id="reset">Skip ↗</button></div><div class="inputrow"><div id="keys" hidden></div><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit" aria-describedby="test-price">Test →</button></div></form>
           <div id="clue" role="status" hidden></div><p class="notice" id="notice" role="status" aria-live="polite"></p>
           <div class="footrow"><span class="tiny"><span id="count">0</span> tests</span><button class="linkbutton" id="hint">Hint · −15</button><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
@@ -339,20 +403,21 @@ button:active:not(:disabled){transform:scale(.97)}
             <div class="inputrow"><button class="linkbutton" id="back">← Keep testing</button><button class="primary" id="confirm" aria-describedby="cost" disabled>Check answer</button></div>
           </div>
         </div>
-        <div class="result hidden" id="result" role="status"><div class="tiny">EXPERIMENT COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
+        <div class="result hidden" id="result" role="status"><div class="tiny">EXPERIMENT COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><p id="ledger"></p><div class="resultactions"><button id="share">Share challenge</button><button id="next">Another puzzle →</button></div><textarea hidden aria-label="Copy challenge" id="fallback" readonly></textarea></div>
       </div>
     </section>
+    <div class="extras"><button class="side" id="fresh-pack">24 new puzzles</button>
     <details class="side"><summary>How to play &amp; stats</summary>
-      <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples.</span></div>
-      <div class="step"><span class="number">02</span><span>Try your own examples. Each test costs 2 points.</span></div>
+      <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples. You start each puzzle with 100 points. A higher score wins a challenge.</span></div>
+      <div class="step"><span class="number">02</span><span>Each new test costs 2 points and a hint costs 15. You can keep playing at zero.</span></div>
       <div class="step"><span class="number">03</span><span>Choose “I know the rule” and select every tile that belongs in Accepted. Leave the others blank. A miss costs 20 points.</span></div>
       <div class="divider"></div><h3>Your notebook</h3>
       <div class="stat"><span class="muted">Puzzles solved</span><strong id="solved-stat">0</strong></div>
-      <div class="stat"><span class="muted">Score / 100</span><strong id="today-stat">0</strong></div>
+
       <div class="stat"><span class="muted">Daily streak</span><strong id="streak-stat">0</strong></div><div class="stat"><span class="muted">Best daily streak</span><strong id="best-stat">0</strong></div><div class="stat"><span class="muted">Best Gauntlet / 500</span><strong id="mode-stat">Daily</strong></div>
       <p style="font-size:12px;color:var(--muted);margin-top:20px">No account needed. Your progress stays in this browser.</p>
       <button class="linkbutton" id="motion">Pause scenery</button>
-    </details>
+    </details></div>
   </main>
   <script>
   (() => {
@@ -439,6 +504,44 @@ const visuals=visualRules.map(([rule,fn,hint],i)=>{
  samples:[...pool.filter(fn).slice(0,2),...pool.filter(x=>!fn(x)).slice(0,2)],checks:[]}
 })
 const all=puzzles.concat(visuals)
+// Append after the original catalogue to preserve existing links and Gauntlet saves.
+const originalCount=all.length
+const dailyCount=puzzles.length
+const lower=s=>s.toLowerCase()
+const vowelCount=s=>(s.match(/[aeiou]/gi)||[]).length
+const digits=s=>s.replace(/^-/,'')
+const sumDigits=s=>[...digits(s)].reduce((a,b)=>a+Number(b),0)
+function expand(id,kind,difficulty,rule,hint,examples,fn){
+ const samples=examples.split(' ')
+ const q={id,kind,difficulty,rule,hint,samples,checks:[],fn:s=>fn(kind==='number'?digits(s):lower(s))}
+ all.push(q)
+ ;(kind==='shape'?visuals:puzzles).push(q)
+}
+expand('bookends','word','Easy','The first and last letters match.','Read just the edges.','Window Winter Alaska Tiger',s=>s[0]===s.at(-1))
+expand('tail','word','Easy','The last letter is a vowel.','Look at the last sound, then the last letter.','Piano Planet Kiwi Rabbit',s=>/[aeiou]$/.test(s))
+expand('twins','word','Medium','Two vowels sit next to each other.','Look for neighbours from A, E, I, O and U.','Cloud Planet Tea Table',s=>/[aeiou]{2}/.test(s))
+expand('balance','word','Medium','Exactly half the letters are vowels.','Compare the number of vowels with the other letters.','Moon Sun Banana Apple',s=>2*vowelCount(s)===s.length)
+expand('one-repeat','word','Hard','One letter appears twice and the rest appear once.','Cross out each repeated letter after its first appearance.','Apple Banana River Cloud',s=>unique(s)===s.length-1)
+expand('middle','word','Medium','There is one middle letter and it is a vowel.','Ignore the outside letters in pairs.','Stone Apple Sun Tree',s=>s.length%2===1&&/[aeiou]/.test(s[(s.length-1)/2]))
+expand('cluster','word','Hard','Three or more consonants sit together. Y counts as a consonant.','Look for long stretches without A, E, I, O or U.','Strawberry Orange Rhythm Tree',s=>/[^aeiou]{3}/.test(s))
+expand('early','word','Easy','The first letter comes before the last in the alphabet.','Compare the alphabet positions of the two ends.','Apple Zebra Book Sun',s=>s[0]<s.at(-1))
+expand('mirror','number','Easy','The digits read the same backwards.','Try reversing the digits.','121 123 44 45',s=>s===[...s].reverse().join(''))
+expand('zero','number','Easy','The number contains a zero.','Try moving a zero around.','103 133 40 47',s=>s.includes('0'))
+expand('odd-digits','number','Medium','Every digit is odd.','Check each digit separately.','135 123 77 87',s=>/^[13579]+$/.test(s))
+expand('sum-even','number','Medium','The digits add up to an even number.','Add the digits, then look at parity.','123 124 33 34',s=>sumDigits(s)%2===0)
+expand('falling','number','Medium','Each digit is smaller than the previous one.','Try swapping adjacent digits.','321 312 94 99',s=>[...s].every((c,i)=>!i||s[i-1]>c))
+expand('pair-digit','number','Easy','Two identical digits sit next to each other.','Compare neighbours.','112 121 55 56',s=>/(.)\1/.test(s))
+expand('divide-sum','number','Hard','The number is divisible by the sum of its digits. Zero is excluded.','Can the digit sum be a factor?','18 19 42 43',s=>Number(s)%sumDigits(s)===0)
+expand('peaks','number','Hard','An interior digit is greater than both neighbours.','Look for a peak between two lower digits.','171 117 243 234',s=>[...s].some((c,i)=>c>s[i-1]&&c>s[i+1]))
+expand('circle-edge','shape','Easy','A circle appears at either end or both ends.','Check the outside positions for a curve.','0123 1023 1230 1203',s=>s[0]==='0'||s[3]==='0')
+expand('no-diamond','shape','Easy','There are no diamonds.','Which symbol never appears?','1120 1130 0221 0321',s=>!s.includes('3'))
+expand('two-pairs','shape','Medium','There are two pairs of different shapes, in any order.','Count how often each symbol appears.','0011 0001 2323 2312',s=>unique(s)===2&&s.split(s[0]).length===3)
+expand('apart','shape','Medium','No two neighbouring shapes match.','Slide a window of two along the strip.','0102 0112 3123 3122',s=>!/(.)\1/.test(s))
+expand('three-kinds','shape','Medium','Exactly three kinds of shape appear.','Count distinct shapes.','0120 0123 3132 3131',s=>unique(s)===3)
+expand('triangle-first','shape','Hard','A triangle appears somewhere before a diamond.','Compare the order of two pointy shapes.','1023 3021 2130 2301',s=>/1.*3/.test(s))
+expand('one-pair','shape','Hard','Exactly one of the two halves contains a matching pair.','Compare positions 1 and 2, then 3 and 4.','0012 0011 1233 1230',s=>(s[0]===s[1])!==(s[2]===s[3]))
+expand('circle-balance','shape','Hard','Exactly two of the four shapes are circles.','Count only shapes without corners.','0102 0100 2300 2301',s=>s.split('0').length===3)
+const expansion=all.slice(originalCount)
 const lexicon=[...new Set([...words,...'Noon Rotator Refer Tenet Pop Deed Rotor Eye Wow Mom Dad Racecar Stats Solos Peep Otto Anna Hannah Pip Ada Bib Tot Bob Eve Watercolour Exploration Celebration Destination Observation Perspective Independent Photography Imagination Information Aquarium Education Beautiful Adventure Universe Yesterday Symphony Whistle Yellow Window Willow Mystery Whisper Butterfly'.split(' ')])]
 const pools={word:lexicon,number:nums,shape:patterns}
 const tips=['Look at the first letter.','Compare neighbours.','Count letters and try pairs.','Check the ending.','Try consecutive numbers.','Think about division.','Try multiplying a number by itself.','Read backwards.','Look at the last digit.','Count A, E, I, O and U.']
@@ -461,9 +564,29 @@ function motion(){
 }
 $('motion').onclick=()=>{store.paused=!store.paused;motion();save()}
 motion()
-const labels={daily:'Daily',unlimited:'Unlimited',visual:'Shapes',gauntlet:'Gauntlet',challenge:'Challenge'}
+const labels={pack:'New puzzles',daily:'Daily',unlimited:'Unlimited',visual:'Shapes',gauntlet:'Gauntlet',challenge:'Challenge'}
 const random=()=>Math.floor(Math.random()*1e8)
-const score=r=>Math.max(0,100-2*(r.tests.length-4)-20*r.wrong-15*r.hints)
+const prices={test:2,hint:15,miss:20}
+const score=r=>Math.max(0,100-prices.test*(r.tests.length-4)-prices.miss*r.wrong-prices.hint*r.hints)
+const packLeft=()=>expansion.filter(q=>!store.solved['free:'+q.id])
+function nextPack(){
+ const left=packLeft()
+ const pool=(left.length?left:expansion).filter(q=>q!==p)
+ const q=pool[Math.floor(Math.random()*pool.length)]||left[0]
+ if(!left.length){
+   delete store.drafts['replay:'+q.id]
+   delete store.solved['replay:'+q.id]
+ }
+ store.packIndex=all.indexOf(q)
+ start('pack')
+}
+$('fresh-pack').onclick=()=>{
+ if(location.search&&location.protocol!=='file:')history.replaceState(null,'',location.pathname)
+ const last=all[store.packIndex]
+ if(last&&expansion.includes(last)&&(store.drafts['free:'+last.id]||store.drafts['replay:'+last.id]))start('pack')
+ else nextPack()
+ document.querySelector('.card').scrollIntoView({block:'nearest'})
+}
 const normal=x=>x.toLowerCase()
 function pickProof(p,r){
  const used=new Set([...r.tests.map(t=>normal(t.value)),...r.seen.map(normal)])
@@ -495,7 +618,8 @@ function showProof(){
    }
    $('tiles').append(b)
  })
- text('cost',isRun()?'A miss costs 20 points and one life.':'A miss costs 20 points.')
+ const penalty=Math.min(score(r),prices.miss)
+ text('cost',penalty?'Miss −'+penalty+' pts'+(isRun()?' · −1 life':''):isRun()?'Miss −1 life':'No points left to lose')
  updateProof()
 }
 function newRun(){
@@ -536,7 +660,16 @@ function stats(){
  for(const d of [...dates].sort((a,b)=>a-b)){n=d===last+1?n+1:1;best=Math.max(best,n);last=d}
  text('streak-stat',last>=day()-1?n:0);text('best-stat',best)
  text('mode-stat',store.record||0);text('solved-stat',Object.keys(store.solved).length+(store.stages||0))
- text('count',r.tests.length-4);text('today-stat',score(r))
+ const points=score(r)
+ text('count',r.tests.length-4)
+ text('score-label',isRun()?'Round pts':'Score')
+ text('today-stat',points)
+ $('remaining').style.transform='scaleX('+points/100+')'
+ text('test-price',points?'−'+Math.min(points,prices.test)+' pts':'Free')
+ text('hint',r.hints?'Hint used':points?'Hint · −'+Math.min(points,prices.hint)+' pts':'Free hint')
+ const left=packLeft().length
+ text('fresh-pack',left===expansion.length?'24 new puzzles':left?'New puzzles · '+(expansion.length-left)+'/24':'Replay new puzzles')
+ $('fresh-pack').hidden=mode==='pack'
 
 }
 function log(fresh=false){
@@ -558,18 +691,25 @@ function render(){
  $('hint').disabled=!!r.hints
  $('clue').hidden=!r.hints
  text('clue',p.hint||tips[idx])
- $('reset').hidden=done||proof||!['visual','unlimited'].includes(mode)
+ $('reset').hidden=done||proof||!['visual','unlimited','pack'].includes(mode)||(mode==='pack'&&packLeft().length===1)
  if(isRun()){
    $('track').innerHTML=run.ids.map((_,i)=>'<i class="'+(i<run.step||i===run.step&&r.win?'done':i===run.step?'now':'')+'"></i>').join('')
-   text('mode-label','Gauntlet · '+(run.step+1)+'/5 · '+run.lives+' lives · '+run.total+' pts')
+   text('mode-label','Gauntlet · '+(run.step+1)+'/5 · '+run.lives+' lives · '+run.total+' banked')
  }
  if(proof)showProof()
  if(done){
    const end=isRun()&&(r.lost||run.step===4)
    document.querySelector('#result h3').textContent=r.lost?'Out of lives.':end?'Gauntlet cleared!':'You found the rule.'
    document.querySelector('#result .tiny').textContent=isRun()?run.total+' / 500 points':score(r)+' / 100 points'
-   text('answer',p.rule+'  ·  '+(r.tests.length-4)+' tests · '+r.wrong+' misses · '+r.hints+' hints'+(mode==='challenge'?' · '+(score(r)>target?'You beat your friend!':score(r)===target?'Tie game!':'Your friend won.'):''))
-   text('next',end?'New run →':isRun()?'Next round →':'Another puzzle →')
+   const costs=[[r.tests.length-4,'test',prices.test],[r.hints,'hint',prices.hint],[r.wrong,'miss',prices.miss]]
+   const breakdown=costs.filter(([n])=>n).map(([n,label,c])=>n+' '+label+(n===1?'':label==='miss'?'es':'s')+' −'+n*c)
+   text('ledger',r.lost?'Out of lives. Only completed rounds count.':breakdown.length?breakdown.join(' · ')+(score(r)===0?' · Score stops at 0':' → '+score(r)+' pts'):'Perfect! 100 points with no tests, hints or misses.')
+   if(mode==='pack'){
+     text('mode-label','New puzzles · '+(24-packLeft().length)+'/24 solved')
+     if(!packLeft().length)document.querySelector('#result h3').textContent='All 24 rules solved!'
+   }
+   text('answer',p.rule+(mode==='challenge'?' · '+(score(r)>target?'You beat your friend!':score(r)===target?'Tie game!':'Your friend won.'):''))
+   text('next',mode==='pack'?(packLeft().length?'Next new rule →':'Play again →'):end?'New run →':isRun()?'Next round →':'Another puzzle →')
    text('share',isRun()?'Copy result':'Share challenge')
  }
  stats();save()
@@ -577,23 +717,26 @@ function render(){
 function start(next){
  mode=next;stamp=day()
  if(isRun())run=store.run??=newRun()
- idx=mode==='daily'?stamp*37%puzzles.length:mode==='visual'?puzzles.length+(store.shapeIndex||0):mode==='challenge'?friend:isRun()?run.ids[run.step]:store.freeIndex??0
+ idx=mode==='daily'?stamp*37%dailyCount:mode==='pack'?store.packIndex:mode==='visual'?all.indexOf(visuals[store.shapeIndex||0]):mode==='challenge'?friend:isRun()?run.ids[run.step]:all.indexOf(puzzles[store.freeIndex||0])
  p=all[idx]
  key=mode==='daily'?date(stamp)+':'+p.id:mode==='challenge'?'friend:'+idx+':'+target:'free:'+p.id
  const blank=()=>({tests:p.samples.map(value=>({value,ok:p.fn(value)})),seen:[],wrong:0,hints:0})
  if(['visual','unlimited'].includes(mode)&&store.replay===p.id)key='replay:'+p.id
+ if(mode==='pack'&&store.solved[key])key='replay:'+p.id
  if(isRun())r=run.round??=blank()
  else if(store.solved[key])r={...store.solved[key],win:true,hints:store.solved[key].hints||0}
  else r=store.drafts[key]??=blank()
  if(r.proof?.length===3)r.proof=null
  r.seen??=[]
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(mode===b.id))
- text('mode-label',labels[mode]+' · '+(mode==='daily'?date(stamp):mode==='challenge'?'Beat '+target+' points':p.kind==='shape'?'Visual logic':'Free play'))
+ text('mode-label',labels[mode]+' · '+(mode==='daily'?date(stamp):mode==='pack'?(24-packLeft().length)+'/24 solved':mode==='challenge'?'Beat '+target+' points':p.kind==='shape'?'Visual logic':'Free play'))
  text('puzzle-name','Experiment '+code(idx));text('difficulty',p.difficulty)
  const shape=p.kind==='shape'
  $('keys').hidden=!shape;$('guess').hidden=shape;$('guess').disabled=shape
  $('guess').value='';$('guess').placeholder=p.kind==='number'?'Enter an integer…':'Enter a word…'
- document.querySelector('label').textContent=shape?'Tap each shape to change it':'Run an experiment'
+ $('guess').enterKeyHint='go'
+ $('guess').inputMode=p.kind==='number'?'numeric':'text'
+ document.querySelector('label').textContent=shape?'Tap to change shapes':'Test an idea'
  document.querySelector('label').htmlFor=shape?'':'guess'
  slots=[0,1,2,3];if(shape)edit()
  $('track').hidden=!isRun();$('fallback').hidden=true
@@ -601,6 +744,7 @@ function start(next){
  notice('');log();render()
 }
 function advance(){
+ if(mode==='pack'){nextPack();document.querySelector('.card').scrollIntoView({block:'nearest'});return}
  if(mode==='challenge'&&location.protocol!=='file:')history.replaceState(null,'',location.pathname)
  if(isRun()){
    if(r.lost||run.step===4)store.run=newRun()
@@ -634,7 +778,7 @@ $('test-form').onsubmit=e=>{
  const ok=p.fn(value)
  if(r.pending){delete r.pending;delete r.selected}
  r.tests.push({value,ok});log(true);save()
- notice(ok?'Accepted.':'Rejected.',!ok)
+ notice((ok?'Accepted. ':'Rejected. ')+score(r)+' pts left.',!ok)
  $('guess').value='';if(p.kind!=='shape')$('guess').focus()
 }
 $('hint').onclick=()=>{r.hints=1;render()}
@@ -665,7 +809,7 @@ $('confirm').onclick=()=>{
    if(isRun()&&--run.lives===0){
      r.lost=true;r.proof=null;render();$('next').focus();return
    }
-   back();notice('Not quite. Check for a missing tile or an extra one next time.',true);return
+   back();notice('Not quite. '+score(r)+' pts left. Try another test.',true);return
  }
  r.proof=null;r.win=true
  if(isRun()){
