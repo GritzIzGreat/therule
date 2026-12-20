@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="The Rule: conduct experiments, discover hidden patterns, prove your theory.">
+  <title>the rule. — a game of deduction</title>
+  <style>
+    :root{color-scheme:light;--paper:#f5f2e9;--ink:#272824;--muted:#73756e;--line:#d9d8cf;--lime:#d6ef6d;--yes:#316e51;--no:#a34f47;--panel:#fffdf6}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+    :focus-visible{outline:3px solid #547d31;outline-offset:3px}
+    .shell{width:min(100% - 40px,1080px);margin:auto}
+    header{border-bottom:1px solid var(--line)}
+    .header{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-size:28px;font-weight:800;letter-spacing:-1.9px;text-decoration:none;color:inherit}
+    .nav{display:flex;gap:9px;flex-wrap:wrap}
+    .nav button,.ghost{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:9px 15px;font-size:13px;font-weight:650}
+    .nav button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    main{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:70px;padding:70px 0 100px}
+    .eyebrow,.tiny{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    h1{font-size:clamp(46px,7.7vw,84px);line-height:.98;letter-spacing:-.075em;font-weight:750;margin:15px 0 17px;max-width:690px;text-wrap:balance}
+    .lede{color:var(--muted);font-size:16px;margin:0 0 34px;max-width:520px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:28px;box-shadow:0 2px 4px #22210b05,0 14px 38px #22210b06}
+    .card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    h2,h3,p{margin-top:0}h2{font-size:18px;letter-spacing:-.035em;margin-bottom:0}
+    .pill{border:1px solid var(--line);border-radius:100px;padding:5px 10px;font-size:11px;color:var(--muted)}
+    .examples{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .coltitle{font-size:12px;font-weight:750;margin:0 0 12px;display:flex;align-items:center;gap:7px}
+    .coltitle.yes{color:var(--yes)}.coltitle.no{color:var(--no)}
+    .sample{padding:11px 13px;border-radius:9px;margin-bottom:7px;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+    .sample.yes{background:#e7f0df;color:var(--yes)}.sample.no{background:#f8e9e4;color:var(--no)}
+    .divider{height:1px;background:var(--line);margin:24px 0}
+    label{display:block;font-size:12px;font-weight:750;margin:0 0 9px}
+    .inputrow{display:flex;gap:9px}
+    input{min-width:0;flex:1;border-radius:10px;border:1px solid #c9c8bf;background:#fff;padding:13px 14px;color:var(--ink);outline-offset:2px}
+    input:focus{border-color:#5e7750}
+    .primary{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:10px;padding:12px 19px;font-weight:700}
+    .primary:hover:not(:disabled){background:#44463e}
+    .notice{min-height:25px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+    .notice.good{color:var(--yes)}.notice.bad{color:var(--no)}
+    .footrow{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;flex-wrap:wrap}
+    .linkbutton{border:0;padding:0;background:none;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+    .side{padding-top:6px}
+    .side h3{font-size:13px;letter-spacing:.02em;margin-bottom:16px}
+    .step{border-top:1px solid var(--line);padding:15px 0;display:flex;gap:12px;font-size:13px;color:var(--muted)}
+    .number{color:var(--ink);font-family:ui-monospace,monospace;font-weight:700}
+    .stat{display:flex;justify-content:space-between;font-size:13px;padding:12px 0;border-top:1px solid var(--line)}
+    .stat strong{font-variant-numeric:tabular-nums}
+    .muted{color:var(--muted)}.hidden{display:none!important}
+    .verify{margin-top:23px;border-radius:12px;border:1px solid #c5d59b;background:#f1f5e2;padding:19px}
+    .verify h3{font-size:17px;letter-spacing:-.035em;margin-bottom:8px}
+    .verify p{font-size:13px;color:#57634b;margin-bottom:12px}
+    .choices{display:flex;gap:8px}
+    .choices button{flex:1;padding:11px;border:1px solid #c5c7ab;border-radius:8px;background:#fffdf6;font-weight:750}
+    .choices button:hover{border-color:#547d31}
+    .result{padding:22px;border-radius:12px;background:var(--lime);margin-top:22px}
+    .result h3{font-size:30px;letter-spacing:-.055em;margin-bottom:8px}
+    .result p{font-size:14px;margin-bottom:18px}
+    .resultactions{display:flex;gap:9px;flex-wrap:wrap}
+    .resultactions button{border-radius:8px;padding:10px 14px;border:1px solid #5e6933;background:transparent;font-weight:700;font-size:13px}
+    .resultactions button:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+    .tag{display:inline-block;border-radius:5px;background:#eaeadf;color:#53554e;padding:3px 7px;font:700 11px ui-monospace,monospace}
+    footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--muted)}
+    @media(max-width:750px){.header{min-height:74px}.logo{font-size:25px}.nav button{padding:8px 11px}main{grid-template-columns:1fr;gap:45px;padding:45px 0 70px}.side{max-width:550px}.card{padding:20px}.shell{width:min(100% - 28px,1080px)}}
+    @media(max-width:380px){.examples{gap:8px}.sample{font-size:12px;padding:10px}.inputrow{flex-wrap:wrap}.inputrow .primary{width:100%}}
+    @media(prefers-reduced-motion:no-preference){button{transition:background .16s ease,border-color .16s ease,transform .16s ease}button:active:not(:disabled){transform:translateY(1px)}}
+  </style>
+</head>
+<body>
+  <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">the rule<span style="color:#7a8c36">.</span></a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="reset" title="Start a different puzzle">New puzzle ↗</button></nav></div></header>
+  <main class="shell">
+    <section aria-label="Game">
+      <div class="eyebrow" id="mode-label">Today's experiment</div>
+      <h1>Find what<br>connects them<span style="color:#809144">.</span></h1>
+      <p class="lede">Some things belong. Others don't. Test your ideas, uncover the pattern, then prove you understand it.</p>
+      <div class="card">
+        <div class="card-heading"><h2 id="puzzle-name">Experiment</h2><span class="pill" id="difficulty">Easy</span></div>
+        <div class="examples">
+          <section><p class="coltitle yes">● ACCEPTED</p><div id="accepted" aria-live="polite"></div></section>
+          <section><p class="coltitle no">● REJECTED</p><div id="rejected" aria-live="polite"></div></section>
+        </div>
+        <div id="play-area">
+          <div class="divider"></div>
+          <form id="test-form"><label for="guess">Run an experiment</label><div class="inputrow"><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit">Test →</button></div></form>
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
+          <div class="footrow"><span class="tiny"><span id="count">0</span> experiments run</span><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
+          <div class="verify hidden" id="verify">
+            <h3>Prove your theory.</h3><p>For each new example, decide whether it follows the hidden rule. Get all three right to solve the puzzle.</p>
+            <p class="tiny" id="verify-progress">Example 1 of 3</p><h3 id="verify-item" style="font-size:26px"></h3>
+            <div class="choices"><button id="verify-yes" type="button">✓ Accept</button><button id="verify-no" type="button">✕ Reject</button></div>
+            <p class="notice" id="verify-message" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="result hidden" id="result" role="status"><div class="tiny">EXPERIMENT COMPLETE</div><h3>You found the rule.</h3><p id="answer"></p><div class="resultactions"><button id="share">Copy result</button><button id="next">Another puzzle →</button></div></div>
+      </div>
+    </section>
+    <aside class="side" aria-label="How to play and statistics">
+      <div class="tiny" style="margin-bottom:12px">FIELD NOTES / 001</div><h3>How to play</h3>
+      <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples.</span></div>
+      <div class="step"><span class="number">02</span><span>Enter examples of your own to test a hypothesis.</span></div>
+      <div class="step"><span class="number">03</span><span>When you're confident, classify three unseen examples.</span></div>
+      <div class="divider"></div><h3>Your notebook</h3>
+      <div class="stat"><span class="muted">Puzzles solved</span><strong id="solved-stat">0</strong></div>
+      <div class="stat"><span class="muted">Experiments today</span><strong id="today-stat">0</strong></div>
+      <div class="stat"><span class="muted">Current mode</span><strong id="mode-stat">Daily</strong></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:20px">No account needed. Your progress stays in this browser.</p>
+      <span class="tag">BUILD 0.1 · PLAYABLE PROTOTYPE</span>
+    </aside>
+  </main>
+  <footer><div class="shell">the rule. / think carefully, test boldly.</div></footer>
+  <script>
+  (() => {
+    "use strict";
+    const puzzles = [
+      {id:"vowels",name:"Opening Act",difficulty:"Easy",kind:"word",rule:"The word starts with a vowel.",fn:s=>/^[aeiou]/i.test(s),samples:["Apple","Banana","Orange","Grape"],checks:["Eagle","Tiger","Umbrella","Lemon","Igloo","Pear"]},
+      {id:"doubles",name:"Seeing Double",difficulty:"Easy",kind:"word",rule:"The word contains two identical letters next to each other.",fn:s=>/(.)\1/i.test(s),samples:["Moon","Star","Coffee","Planet"],checks:["Book","House","Letter","Cloud","Balloon","Tiger"]},
+      {id:"length",name:"Evenly Matched",difficulty:"Easy",kind:"word",rule:"The word contains an even number of letters.",fn:s=>s.length%2===0,samples:["Tree","Cloud","Moon","River"],checks:["Brick","Stone","Ocean","Pencil","Leaf","Garden"]},
+      {id:"ends",name:"The Last Letter",difficulty:"Easy",kind:"word",rule:"The word ends with the letter E.",fn:s=>/e$/i.test(s),samples:["Cake","Toast","Apple","Pear"],checks:["Grape","Melon","Lake","Chair","Pine","Table"]},
+      {id:"odd",name:"Odd One Out",difficulty:"Easy",kind:"number",rule:"The number is odd.",fn:s=>Number(s)%2===1,samples:["7","8","13","20"],checks:["31","44","67","100","3","12"]},
+      {id:"three",name:"Third Time Lucky",difficulty:"Medium",kind:"number",rule:"The number is divisible by 3.",fn:s=>Number(s)%3===0,samples:["12","10","27","17"],checks:["21","22","54","58","99","82"]},
+      {id:"square",name:"Perfect Fit",difficulty:"Medium",kind:"number",rule:"The number is a perfect square.",fn:s=>Number.isInteger(Math.sqrt(Number(s))),samples:["16","18","25","28"],checks:["36","30","49","50","64","70"]},
+      {id:"palindrome",name:"Mirror Test",difficulty:"Medium",kind:"word",rule:"The word reads the same forwards and backwards.",fn:s=>s.toLowerCase()===s.toLowerCase().split("").reverse().join(""),samples:["Level","Table","Radar","Rocket"],checks:["Civic","Piano","Kayak","Ocean","Madam","House"]},
+      {id:"five",name:"Counting Fingers",difficulty:"Medium",kind:"number",rule:"The number is divisible by 5, but not by 10.",fn:s=>Number(s)%5===0&&Number(s)%10!==0,samples:["15","10","35","40"],checks:["25","30","55","60","75","100"]},
+      {id:"vowelcount",name:"Two of a Kind",difficulty:"Hard",kind:"word",rule:"The word has exactly two vowels (A, E, I, O or U).",fn:s=>(s.match(/[aeiou]/gi)||[]).length===2,samples:["Planet","Tree","Tiger","Sun"],checks:["Robot","Cloud","Melon","Apple","Stone","Banana"]}
+    ];
+    const $=id=>document.getElementById(id);
+    const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"UTC"});
+    const dailyIndex=()=>{const d=Math.floor(Date.now()/86400000);return d%puzzles.length};
+    const storageKey="therule-v01";
+    let store;
+    try{store=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch{store={}}
+    if(!store||typeof store!=="object")store={};
+    store.solved=store.solved||{};
+    let mode="daily",freeIndex=(dailyIndex()+1)%puzzles.length,puzzle=null,tests=[],step=0,wrong=0,complete=false,locked=false;
+    function persist(){try{localStorage.setItem(storageKey,JSON.stringify(store))}catch{}}
+    function clean(raw){return String(raw||"").trim()}
+    function valid(value){return puzzle.kind==="number"?/^-?\d{1,8}$/.test(value):/^[a-zA-Z]{2,32}$/.test(value)}
+    function key(){return mode==="daily"?today()+":"+puzzle.id:"free:"+puzzle.id}
+    function drawExamples(){
+      const a=$("accepted"),b=$("rejected");a.replaceChildren();b.replaceChildren();
+      for(const item of tests){const node=document.createElement("div");node.className="sample "+(item.ok?"yes":"no");node.textContent=item.value;(item.ok?a:b).append(node)}
+    }
+    function setNotice(message,type=""){$("notice").textContent=message;$("notice").className="notice "+type}
+    function drawStats(){$("solved-stat").textContent=Object.keys(store.solved).length;$("today-stat").textContent=tests.length-4;$("count").textContent=tests.length-4;$("mode-stat").textContent=mode==="daily"?"Daily":"Unlimited"}
+    function start(){
+      puzzle=puzzles[mode==="daily"?dailyIndex():freeIndex];
+      tests=puzzle.samples.map(value=>({value,ok:puzzle.fn(value)}));step=0;wrong=0;locked=false;complete=false;
+      $("puzzle-name").textContent=puzzle.name;$("difficulty").textContent=puzzle.difficulty;
+      $("mode-label").textContent=mode==="daily"?"Daily experiment · "+today():"Unlimited experiment · "+String(freeIndex+1).padStart(3,"0");
+      $("guess").placeholder=puzzle.kind==="number"?"Enter a whole number…":"Enter a word…";
+      $("guess").value="";$("result").classList.add("hidden");$("play-area").classList.remove("hidden");$("verify").classList.add("hidden");
+      $("begin-verify").disabled=false;$("test-form").querySelector("button").disabled=false;$("guess").disabled=false;
+      setNotice("");drawExamples();drawStats();
+      const saved=store.solved[key()];
+      if(saved){tests=saved.tests;drawExamples();finish(true)}
+    }
+    function setMode(next){mode=next;$("daily").setAttribute("aria-pressed",String(mode==="daily"));$("unlimited").setAttribute("aria-pressed",String(mode==="unlimited"));start()}
+    function nextPuzzle(){if(mode==="daily"){setMode("unlimited")}else{freeIndex=(freeIndex+1)%puzzles.length;start()}}
+    function beginVerification(){
+      if(complete)return;locked=true;$("verify").classList.remove("hidden");$("begin-verify").disabled=true;
+      $("guess").disabled=true;$("test-form").querySelector("button").disabled=true;step=0;wrong=0;drawCheck();
+    }
+    function drawCheck(){
+      $("verify-progress").textContent="Example "+(step+1)+" of 3";
+      $("verify-item").textContent=puzzle.checks[step*2+(step%2)];
+      $("verify-message").textContent="";
+    }
+    function verify(choice){
+      if(!locked||complete)return;
+      const item=puzzle.checks[step*2+(step%2)],correct=puzzle.fn(item);
+      if(choice!==correct){wrong++;$("verify-message").textContent="Not quite. You can keep trying, but this will count as a mistake."}
+      else{$("verify-message").textContent="Correct."}
+      if(choice===correct){step++;if(step>=3){finish(false);return}drawCheck()}
+    }
+    function finish(restored){
+      complete=true;locked=false;
+      $("play-area").classList.add("hidden");$("result").classList.remove("hidden");
+      $("answer").textContent=puzzle.rule+(restored?" You already completed this experiment.":" Completed with "+(tests.length-4)+" tests and "+wrong+" verification mistakes.");
+      if(!restored){store.solved[key()]={tests,wrong};persist()}drawStats();
+    }
+    $("test-form").addEventListener("submit",event=>{
+      event.preventDefault();if(locked||complete)return;
+      const value=clean($("guess").value);
+      if(!valid(value)){setNotice(puzzle.kind==="number"?"Enter a whole number (up to 8 digits).":"Use 2–32 letters, A–Z only.","bad");return}
+      if(tests.some(t=>t.value.toLowerCase()===value.toLowerCase())){setNotice("Already tested. Try something new.","bad");return}
+      const ok=puzzle.fn(value);tests.push({value,ok});$("guess").value="";drawExamples();drawStats();
+      setNotice(ok?"Accepted. What does that tell you?":"Rejected. Refine your theory.",ok?"good":"bad");$("guess").focus();
+    });
+    $("begin-verify").addEventListener("click",beginVerification);
+    $("verify-yes").addEventListener("click",()=>verify(true));$("verify-no").addEventListener("click",()=>verify(false));
+    $("daily").addEventListener("click",()=>setMode("daily"));$("unlimited").addEventListener("click",()=>setMode("unlimited"));
+    $("reset").addEventListener("click",()=>{if(mode==="daily")setMode("unlimited");else nextPuzzle()});
+    $("next").addEventListener("click",nextPuzzle);
+    $("share").addEventListener("click",async()=>{
+      const message="the rule. | "+(mode==="daily"?"daily "+today():"experiment "+(freeIndex+1))+"\nSolved in "+(tests.length-4)+" tests · "+wrong+" mistakes\n"+location.origin+location.pathname;
+      try{await navigator.clipboard.writeText(message);$("share").textContent="Copied!";setTimeout(()=>$("share").textContent="Copy result",1400)}
+      catch{$("share").textContent="Copy unavailable";}
+    });
+    start();
+  })();
+  </script>
+</body>
+</html>
