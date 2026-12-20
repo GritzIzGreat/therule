@@ -83,6 +83,7 @@ input{border-color:#89897e}
 #begin-verify:hover{background:#c6e250}}
 @media(max-width:580px){.header{justify-content:center}.nav{width:100%}.nav button{flex:1;padding:4px;font-size:12px}.logo{font-size:29px}.card{padding:17px}.examples{gap:9px}.sample{padding:9px 6px}.glyph{gap:4px}.footrow .tiny{letter-spacing:.03em}.footrow{gap:5px}#begin-verify{padding:0 9px}.lede{font-size:14px}.inputrow{flex-wrap:wrap}.inputrow input{min-width:130px}.primary{flex:auto}.card-heading{gap:6px}h2{font-size:16px}}
 .valley,.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.balloon,.sun{overflow:visible}
 .valley{z-index:-1;overflow:hidden}
 .balloon,.sun{position:absolute;width:min(10vw,16vh);left:10%;top:21%}
 .sun{left:auto;right:9%;width:min(14vw,21vh);top:16%}
@@ -133,14 +134,67 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 @media(max-width:370px){.inputrow:has(#keys:not([hidden])) .primary{width:100%}.footrow{justify-content:space-around}#begin-verify{flex:auto}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;transform:translateY(7px)}}
-@keyframes float{to{transform:translate(7px,-16px) rotate(3deg)}}
-@keyframes drift{to{transform:translateX(45px)}}
-@keyframes glide{to{transform:translate(18px,-6px)}}
-@keyframes sparkle{to{opacity:.4}}
-.balloon{animation:float 6s ease-in-out infinite alternate}
-.drift{animation:drift 28s ease-in-out infinite alternate}
-.flock{animation:glide 9s ease-in-out infinite alternate}
-.glints{animation:sparkle 3s ease-in-out infinite alternate}
+/* Separate altitude, wind and basket motion so the balloon stays upright. */
+@keyframes wind{
+  0%,100%{transform:translateX(-12%)}
+  44%{transform:translateX(23%)}
+  68%{transform:translateX(14%)}
+}
+@keyframes altitude{
+  0%,100%{transform:translateY(5%) rotate(-1deg)}
+  37%{transform:translateY(-13%) rotate(1.4deg)}
+  62%{transform:translateY(-9%) rotate(.4deg)}
+  83%{transform:translateY(2%) rotate(-.8deg)}
+}
+@keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes heat{0%,6%,14%,100%{opacity:0}8%,11%{opacity:.85}9%,12%{opacity:.45}}
+.balloon{animation:wind 39s ease-in-out -5s infinite}
+.envelope{transform-box:fill-box;transform-origin:50% 43%;animation:altitude 21s ease-in-out -2s infinite}
+.basket{transform-box:fill-box;transform-origin:50% 6%;animation:swing 3.6s ease-in-out infinite alternate}
+.burner{animation:heat 21s linear -2s infinite}
+@keyframes drift{from{transform:translateX(-28px)}to{transform:translateX(62px)}}
+.drift{animation:drift 37s ease-in-out -8s infinite alternate}
+.haze{animation:drift 55s ease-in-out -21s infinite alternate}
+/* Cross the valley behind the board, then climb past the sun. */
+@keyframes flight{
+  0%{transform:translate(-98vw,10vh)}
+  23%{transform:translate(-69vw,18vh)}
+  47%{transform:translate(-39vw,22vh)}
+  72%{transform:translate(-8vw,5vh)}
+  90%{transform:translate(14vw,-2vh)}
+  100%{transform:translate(27vw,-4vh)}
+}
+@keyframes coast{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@keyframes beat{
+  0%,28%,60%,100%{transform:rotate(0)}
+  8%,41%{transform:rotate(19deg)}
+  18%,51%{transform:rotate(-38deg)}
+}
+.flock{animation:flight 48s linear -37.5s infinite}
+.bird{animation:coast var(--period) ease-in-out var(--phase) infinite}
+.bird path{transform-box:fill-box;transform-origin:right bottom;animation:beat var(--period) ease-in-out var(--phase) infinite}
+@media(max-width:840px){
+  @keyframes pass{
+    0%{opacity:0;transform:translate(-36%,15%)}
+    15%,84%{opacity:1}
+    100%{opacity:0;transform:translate(135%,-24%)}
+  }
+  .flock{transform-box:border-box;animation:pass 12s linear -3s infinite}
+  .balloon{animation-duration:32s;left:2.5%}
+}
+/* Bend the crowns while keeping the base of each trunk planted. */
+@keyframes breeze{
+  0%,100%{transform:skewX(.25deg)}
+  19%{transform:skewX(-1.12deg)}
+  33%{transform:skewX(-.48deg)}
+  48%{transform:skewX(-1.85deg)}
+  74%{transform:skewX(.42deg)}
+  86%{transform:skewX(-.33deg)}
+}
+.pine{transform-box:fill-box;transform-origin:center bottom;animation:breeze 8.8s ease-in-out var(--lag) infinite}
+.pine:nth-child(even){animation-duration:9.4s}
+@keyframes sparkle{to{opacity:.38;transform:translateX(9px)}}
+.glints{animation:sparkle 3.8s ease-in-out infinite alternate}
 .card,.verify,.result,.fresh{animation:rise .22s cubic-bezier(.19,1,.22,1)}
 button{transition:transform .13s ease,background-color .13s ease,border-color .13s ease}
 button:active:not(:disabled){transform:scale(.97)}
@@ -165,7 +219,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <path fill="url(#air)" d="M0 0H1440V900H0Z"/>
 <g fill="#fffdf0" opacity=".84">
  <g class="drift"><use href="#mist" x="-82" y="279"/><use href="#mist" x="1185" y="337"/><use href="#mist" x="892" y="160" transform="translate(454 44) scale(.56)"/></g>
- <use href="#mist" transform="translate(228 420) scale(.59)"/><use href="#mist" transform="translate(1000 420) scale(.77)"/>
+ <g class="haze"><use href="#mist" transform="translate(228 420) scale(.59)"/><use href="#mist" transform="translate(1000 420) scale(.77)"/></g>
 </g>
 <path fill="#dac7a1" d="M0 420l80 41 53 9 70 47 115-87 24 5 78-70 179 199 412 54 69-154 37-27 21 4 93-77 97 94 112-54v315H0Z"/>
 <path fill="#fff1ce" d="M252 480l66-50 24 5 78-70 52 58-77-19-39 47-23-8-30 29 7-21zM1140 440l91-76 67 65-49-24 10 26-38-33-30 34 9-23z"/>
@@ -181,23 +235,82 @@ button:active:not(:disabled){transform:scale(.97)}
 <path class="glints" d="M24 754h127m59 14h95m-67-20h122m-60 26h120m-126 32h52m665-23h116m72-24h42m-165-19h190m-176 85h142m-248 20h105m-817 21h206" fill="none" stroke="#ffefd2" stroke-width="3"/>
 <g fill="#183e3b">
  <path d="M0 667Q98 698 180 749Q301 824 581 900H0ZM1440 626Q1360 650 1300 734Q1160 816 849 900H1440Z"/>
- <use href="#grove" transform="translate(0 540) scale(2.9)"/><use href="#grove" transform="translate(1440 490) scale(-2.7 2.7)"/>
- <use href="#grove" transform="translate(221 722) scale(1.9)"/><use href="#grove" transform="translate(1150 769) scale(-1.8 1.8)"/>
+ 
+ <g class="pine" style="--lag:-7.60s"><use href="#fir" transform="translate(0 540) scale(2.9)"/></g>
+ <g class="pine" style="--lag:-7.38s"><use href="#fir" transform="translate(37.7 603.8) scale(2.117)"/></g>
+ <g class="pine" style="--lag:-7.17s"><use href="#fir" transform="translate(75.4 574.8) scale(2.32)"/></g>
+ <g class="pine" style="--lag:-6.95s"><use href="#fir" transform="translate(116 627) scale(1.624)"/></g>
+
+ <g class="pine" style="--lag:-4.33s"><use href="#fir" transform="translate(1440 490) scale(2.7)"/></g>
+ <g class="pine" style="--lag:-4.28s"><use href="#fir" transform="translate(1404.9 549.4) scale(1.971)"/></g>
+ <g class="pine" style="--lag:-4.23s"><use href="#fir" transform="translate(1369.8 522.4) scale(2.16)"/></g>
+ <g class="pine" style="--lag:-4.18s"><use href="#fir" transform="translate(1332 571) scale(1.512)"/></g>
+
+ 
+ <g class="pine" style="--lag:-7.10s"><use href="#fir" transform="translate(221 722) scale(1.9)"/></g>
+ <g class="pine" style="--lag:-6.91s"><use href="#fir" transform="translate(245.7 763.8) scale(1.387)"/></g>
+ <g class="pine" style="--lag:-6.73s"><use href="#fir" transform="translate(270.4 744.8) scale(1.52)"/></g>
+ <g class="pine" style="--lag:-6.54s"><use href="#fir" transform="translate(297 779) scale(1.064)"/></g>
+
+ <g class="pine" style="--lag:-4.99s"><use href="#fir" transform="translate(1150 769) scale(1.8)"/></g>
+ <g class="pine" style="--lag:-4.91s"><use href="#fir" transform="translate(1126.6 808.6) scale(1.314)"/></g>
+ <g class="pine" style="--lag:-4.83s"><use href="#fir" transform="translate(1103.2 790.6) scale(1.44)"/></g>
+ <g class="pine" style="--lag:-4.76s"><use href="#fir" transform="translate(1078 823) scale(1.008)"/></g>
+
 </g>
-<g fill="#102e30"><use href="#grove" transform="translate(7 606) scale(4.8)"/><use href="#grove" transform="translate(1407 579) scale(-5 5)"/></g>
+<g fill="#102e30">
+ <g class="pine" style="--lag:-7.58s"><use href="#fir" transform="translate(7 606) scale(4.8)"/></g>
+ <g class="pine" style="--lag:-7.31s"><use href="#fir" transform="translate(69.4 711.6) scale(3.504)"/></g>
+ <g class="pine" style="--lag:-7.04s"><use href="#fir" transform="translate(131.8 663.6) scale(3.84)"/></g>
+ <g class="pine" style="--lag:-6.76s"><use href="#fir" transform="translate(199 750) scale(2.688)"/></g>
+
+ <g class="pine" style="--lag:-4.40s"><use href="#fir" transform="translate(1407 579) scale(5)"/></g>
+ <g class="pine" style="--lag:-4.42s"><use href="#fir" transform="translate(1342 689) scale(3.65)"/></g>
+ <g class="pine" style="--lag:-4.44s"><use href="#fir" transform="translate(1277 639) scale(4)"/></g>
+ <g class="pine" style="--lag:-4.47s"><use href="#fir" transform="translate(1207 729) scale(2.8)"/></g>
+</g>
 </svg>
 <svg class="balloon" viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+ <g class="envelope">
+ <g class="basket">
  <g stroke="#654932" fill="none" stroke-width="2"><path d="M61 148l10 35m28-35-10 35M80 151v32"/></g>
+ <path fill="#513b2a" d="M66 180h28l-3 19H69Z"/><path fill="#cd8748" d="M69 185h18v11H71Z"/>
+ <path class="burner" fill="#ffad37" opacity="0" d="M77 179Q70 170 80 154Q90 168 83 179Z"/>
+ </g>
  <path fill="#d94c32" d="M66 162C53 134 9 112 9 69 9-19 151-19 151 69c0 43-44 65-57 93Z"/>
  <path fill="#ffdf99" d="M69 162C60 122 31 108 31 67 31-17 129-17 129 67c0 41-29 55-38 95Z"/>
  <path fill="#ed6035" d="M75 162C69 121 61 105 61 67 61-17 99-17 99 67c0 38-8 54-14 95Z"/>
  <path fill="#802a21" opacity=".27" d="M9 66Q91 116 146 43C167 98 112 125 94 162H66Q59 149 38 126T9 66"/>
  <path stroke="#ffe3a4" fill="none" stroke-width="3" d="M13 94q15 15 26 4 12 20 24 5 17 19 34 0 12 15 24-5 11 11 26-4"/>
- <path fill="#513b2a" d="M65 157h30v7H65zM66 180h28l-3 19H69Z"/><path fill="#cd8748" d="M69 185h18v11H71Z"/>
+ <path fill="#513b2a" d="M65 157h30v7H65z"/>
+ </g>
 </svg>
 <svg class="sun" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
  <circle fill="#ffda91" cx="115" cy="83" r="79" opacity=".45"/><circle fill="#ffb86a" cx="115" cy="83" r="64"/>
- <g fill="none" stroke="#465753" stroke-width="3" stroke-linecap="round" class="flock"><path d="M10 118q12-1 18 9 6-13 17-15M65 97q8 1 12 7 3-8 10-9M73 135q11-1 16 7 6-11 14-11M129 116q6 0 10 5 5-6 10-6"/></g>
+</svg>
+<svg class="sun flock" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#384c49" stroke-width="3" stroke-linecap="round">
+  <g transform="translate(28 127) scale(1)">
+   <g class="bird" style="--period:3.4s;--phase:-1.1s">
+    <path d="M-17 -10Q-5-10 0 0"/><g transform="scale(-1 1)"><path d="M-17 -10Q-5-10 0 0"/></g>
+   </g>
+  </g>
+  <g transform="translate(77 104) scale(0.67)">
+   <g class="bird" style="--period:2.9s;--phase:-2.2s">
+    <path d="M-17 -10Q-5-10 0 0"/><g transform="scale(-1 1)"><path d="M-17 -10Q-5-10 0 0"/></g>
+   </g>
+  </g>
+  <g transform="translate(89 142) scale(0.86)">
+   <g class="bird" style="--period:3.1s;--phase:-0.4s">
+    <path d="M-17 -10Q-5-10 0 0"/><g transform="scale(-1 1)"><path d="M-17 -10Q-5-10 0 0"/></g>
+   </g>
+  </g>
+  <g transform="translate(139 121) scale(0.6)">
+   <g class="bird" style="--period:2.7s;--phase:-1.5s">
+    <path d="M-17 -10Q-5-10 0 0"/><g transform="scale(-1 1)"><path d="M-17 -10Q-5-10 0 0"/></g>
+   </g>
+  </g>
+ </g>
 </svg>
 </div>
 
