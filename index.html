@@ -340,7 +340,28 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
 #demo-tiles button{font-size:15px;font-weight:600;background:white;color:var(--ink);border:1px solid #b6b9ac;border-radius:9px;min-height:48px}
 #demo-tiles button[aria-pressed=true]{background:#225940;color:white}
 #demo-feedback{margin:8px 0;font-size:14px;color:var(--no)}
-#replay-lesson{display:block;margin:0 auto 8px}
+#replay-lesson{color:var(--ink);font-size:13px;font-weight:650;padding:11px 20px;margin-right:8px}
+#dismiss{justify-self:end;padding-inline:12px}
+#lesson .lesson-top{min-height:38px}
+#lesson .tiny{color:var(--yes)}
+#lesson #continue.ready{background:var(--lime);color:var(--ink);border-color:transparent}
+#lesson #continue.check{background:var(--yes);border-color:transparent}
+#lesson #demo-test input{background:#f5f2e9}
+#lesson #demo-tiles button[aria-pressed=true]::before{content:"✓ ";font-weight:bold}
+#coach{font-size:14px;color:#314839;line-height:1.4;margin:0 0 12px;padding:10px 12px;border-radius:9px;background:#edf3e3}
+#lesson .sample{font-size:17px}
+#lesson-copy{max-width:53ch}
+@media(max-width:620px){
+ #lesson .sample{font-size:15px}
+ #lesson .lesson-top{margin-top:0;min-height:32px}
+ #replay-lesson{font-size:13px;padding:10px 15px}
+ #coach{font-size:13px}
+ #extras{display:grid;grid-template-columns:auto auto;gap:8px}
+ #extras .side[open]{grid-column:1/-1}
+ #extras #replay-lesson{margin:0}
+ #extras summary{padding:12px 10px}
+}
+@media(max-width:360px){#extras summary,#extras #replay-lesson{font-size:12px;padding:12px 9px}}
 @media(max-width:620px){
  body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
  header{flex:none}
@@ -501,14 +522,14 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
       <path transform="translate(1.5 0)" d="M19 10L26 9V30Q26 31.7 28 31.8V33H19V31.8Q21 31.7 21 30V13Q21 11.4 19 11.3Z"/>
       <use href="#brand-e" x="-8.5"/>
     </svg>
-  </span></a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
+  </span></a><button id="dismiss" class="linkbutton" hidden>Skip demo →</button><nav id="modes" class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
   <main class="shell">
     <section aria-label="Game">
       <div class="eyebrow" id="mode-label"></div>
-      <h1>Find the <em>rule</em></h1>
+      <h1 id="headline">Find the <em>rule</em></h1>
       <p class="lede" id="intro">What do the accepted examples share?</p>
       <section class="card" id="lesson" aria-label="Practice round" hidden>
-        <div class="lesson-top"><span class="tiny" id="lesson-progress"></span><button id="dismiss" class="linkbutton">Skip tutorial</button></div>
+        <div class="lesson-top"><span class="tiny" id="lesson-progress"></span><button id="previous" class="linkbutton" hidden>← Back</button></div>
         <div class="examples">
           <div><p class="coltitle yes">● ACCEPTED</p>
             <div class="sample yes" id="tree" hidden>Tr<mark>ee</mark></div>
@@ -540,12 +561,13 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
         </div>
         <div id="play-area">
           <div class="divider"></div>
+          <p id="coach" hidden></p>
           <form id="test-form"><div class="test-label"><label for="guess">Test an idea</label><span id="test-price">−2 pts</span><button type="button" class="linkbutton" id="reset">Skip ↗</button></div><div class="inputrow"><div id="keys" hidden></div><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit" aria-describedby="test-price">Test →</button></div></form>
           <div id="clue" role="status" hidden></div><p class="notice" id="notice" role="status" aria-live="polite"></p>
           <div class="footrow"><span class="tiny"><span id="count">0</span> tests</span><button class="linkbutton" id="hint">Hint · −15</button><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
             <h3 id="question" tabindex="-1">Which <span id="items"></span> belong in <strong>Accepted</strong>?</h3>
-            <p id="instructions">Select all that fit. Tap again to deselect.</p>
+            <p id="instructions">Pick every match. Leave the rest blank. Tap again to undo.</p>
             <div id="tiles" role="group" aria-labelledby="question" aria-describedby="instructions"></div>
             <div class="proofinfo"><span id="picked" role="status"></span><span id="cost"></span></div>
             <div class="inputrow"><button class="linkbutton" id="back">← Keep testing</button><button class="primary" id="confirm" aria-describedby="cost" disabled>Check answer</button></div>
@@ -555,7 +577,8 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
       </div>
     </section>
     <div class="extras" id="extras">
-    <details class="side" id="help"><summary>How to play &amp; stats</summary><button class="linkbutton" id="replay-lesson">Try the guided tutorial</button>
+    <button class="side" id="replay-lesson">Play demo</button>
+    <details class="side" id="help"><summary>How to play &amp; stats</summary>
       <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples. You start each puzzle with 100 points. A higher score wins a challenge.</span></div>
       <div class="step"><span class="number">02</span><span>Each new test costs 2 points and a hint costs 15. You can keep playing at zero.</span></div>
       <div class="step"><span class="number">03</span><span>Choose “I know the rule” and select every tile that belongs in Accepted. Leave the others blank. A miss costs 20 points.</span></div>
@@ -833,11 +856,29 @@ function log(fresh=false){
    el.className='sample '+(t.ok?'yes':'no')+(fresh&&t===r.tests[r.tests.length-1]?' fresh':'')
    display(el,t.value);$(t.ok?'accepted':'rejected').prepend(el)
  }
- document.querySelector('.examples').scrollTop=0
+ document.querySelector('#board .examples').scrollTop=0
  stats()
 }
 function notice(s,bad=false){text('notice',s);$('notice').className='notice'+(bad?' bad':'')}
+// Give the player one next action until they solve their first puzzle.
+function coach(){
+ const el=$('coach')
+ el.hidden=!!(r.proof||r.win||r.lost||store.firstSolve||store.stages||Object.keys(store.solved).length)
+ if(el.hidden)return
+ if(r.wrong){
+   el.textContent='Try a new example. A correct answer includes every match and leaves out every rejected tile.'
+ }else if(r.tests.length>4){
+   const last=r.tests[r.tests.length-1]
+   el.textContent=(last.ok?'That fits the rule. ':'That doesn’t fit. ')+ 'Test another idea or tap “I know the rule” to pick the matches.'
+ }else if(p.kind==='shape'){
+   el.textContent='Change one shape at a time. Tap Test to see which patterns fit.'
+ }else{
+   const example=p.checks.concat(pools[p.kind]).find(x=>!p.samples.includes(x))
+   el.textContent='Try a '+(p.kind==='word'?'word':'number')+' like “'+example+'”. Tap Test to see if it fits. You don’t need to type the rule.'
+ }
+}
 function render(){
+ coach()
  const done=!!(r.win||r.lost), proof=!!r.proof
  hide('play-area',done);hide('result',!done);hide('verify',!proof)
  $('board').classList.toggle('checking',proof)
@@ -866,7 +907,7 @@ function render(){
  stats();save()
 }
 function start(next){
- if(lessonStep)endLesson()
+ if(lessonStep)endLesson(false)
  mode=next;stamp=day()
  if(isRun())run=(store.run=store.run??newRun())
  idx=mode==='daily'?stamp*37%dailyCount:mode==='visual'?all.indexOf(visuals[store.shapeIndex||0]):mode==='challenge'?friend:isRun()?run.ids[run.step]:all.indexOf(puzzles[store.freeIndex||0])
@@ -927,7 +968,7 @@ $('test-form').onsubmit=e=>{
  if(r.tests.some(t=>normal(t.value)===normal(value)))return notice('Already tested. Try another example.',true)
  const ok=p.fn(value)
  if(r.pending){delete r.pending;delete r.selected}
- r.tests.push({value,ok});log(true);save()
+ r.tests.push({value,ok});log(true);coach();save()
  notice((ok?'Accepted. ':'Rejected. ')+score(r)+' pts left.',!ok)
  $('guess').value='';if(p.kind!=='shape')$('guess').focus()
 }
@@ -962,7 +1003,7 @@ $('confirm').onclick=()=>{
    }
    back();notice('Not quite. '+score(r)+' pts left. Try another test.',true);return
  }
- r.proof=null;r.win=true
+ r.proof=null;r.win=true;store.firstSolve=true
  if(isRun()){
    store.stages=(store.stages||0)+1
    run.total+=score(r);store.record=Math.max(store.record||0,run.total)
@@ -989,45 +1030,60 @@ $('share').onclick=async()=>{
 }
 // The practice board never writes tests, scores or answers to a real puzzle.
 let lessonStep=0
+let lessonReturn
 const practiceWords=['Fish','Ball','Egg','Kite']
 const selectedWords=new Set()
-function endLesson(){
+function endLesson(remember){
+ if(remember){
+   store.demoStatus=lessonStep===5?'completed':'skipped'
+   save()
+ }
  $('lesson').hidden=true
+ $('dismiss').hidden=true
+ $('modes').hidden=false
  $('board').hidden=false
  $('extras').hidden=false
+ $('headline').innerHTML='Find the <em>rule</em>'
+ text('mode-label',lessonReturn.label)
+ text('intro',lessonReturn.intro)
  lessonStep=0
- store.learned=true
- save()
 }
 function leaveLesson(){
- endLesson()
- start(mode)
+ endLesson(true)
  $('board').focus({preventScroll:true})
  $('board').scrollIntoView({block:'nearest'})
 }
 function lesson(n){
+ if(!lessonStep)lessonReturn={label:$('mode-label').textContent,intro:$('intro').textContent}
  lessonStep=n
  $('lesson').hidden=false
+ $('modes').hidden=true
  $('board').hidden=true
  $('extras').hidden=true
- text('mode-label','Practice · No points at stake')
- text('intro','One hidden rule decides what gets accepted.')
- text('lesson-progress',n===4?'Practice complete':'Step '+n+' of 3')
+ $('dismiss').hidden=n===5
+ $('previous').hidden=n===1||n===5
+ $('headline').innerHTML='How to <em>play</em>'
+ text('mode-label','Demo · Free practice')
+ text('intro','Find the rule that fits only the accepted words.')
+ text('lesson-progress',n===5?'Demo complete':'Step '+n+' of 4')
  $('tree').hidden=n<3
  $('demo-test').hidden=n!==2
- $('demo-picks').hidden=n!==3
+ $('demo-picks').hidden=n!==4
  $('continue').hidden=n===2
  $('continue').disabled=false
- $('dismiss').hidden=n===4
+ $('continue').classList.toggle('ready',n===3)
+ $('continue').classList.toggle('check',n===4)
+ const play=mode==='challenge'?'Play challenge →':isRun()?'Play Gauntlet →':mode==='daily'&&!r.win?'Play today’s puzzle →':'Back to game →'
  const steps=[
-   ['Spot the pattern','Accepted words fit the rule. Rejected words don’t. Moon and Book both have OO. Would another double letter work?', 'Try an example →'],
-   ['Test your idea','Tree has two E’s together. Tap Test to see if the rule accepts it.', ''],
-   ['Tree fits! Now pick the matches','Select every word with two identical letters side by side. Leave the others blank.', 'Check answer'],
-   ['You found the rule!','Ball and Egg fit because of LL and GG. Now find the hidden rule in your puzzle. Test your own ideas, then tap “I know the rule” and pick every match from eight tiles.',mode==='daily'&&!r.win?'Play today’s puzzle →':'Back to game →']
+   ['What do Moon and Book share?', 'Both have two O’s together. Star and Leaf don’t. Maybe any double letter works.', 'Let’s test that →'],
+   ['Would Tree fit?', 'Tree has two E’s together. Tap Test below to see which side it lands on.', ''],
+   ['Tree fits too!', 'OO and EE both work. The rule is any two identical letters side by side. Now try picking the matches.', 'I know the rule →'],
+   ['Which words have double letters?', 'Tap every match, then check your answer. Leave the other words blank.', 'Check answer'],
+   ['You found the rule!', 'Ball has LL and Egg has GG. In the real puzzle, test your own ideas. When you’re ready, pick all the matches from eight tiles.',play]
  ]
  const [title,copy,action]=steps[n-1]
  text('lesson-title',title);text('lesson-copy',copy);text('continue',action)
- if(n===3){
+ if(n===4){
    selectedWords.clear()
    replaceContent($('demo-tiles'))
    text('demo-feedback','')
@@ -1051,10 +1107,11 @@ function lesson(n){
    $('lesson').scrollIntoView({block:'nearest'})
  }
 }
+$('previous').onclick=()=>lesson(lessonStep-1)
 $('demo-submit').onclick=()=>lesson(3)
 $('continue').onclick=()=>{
- if(lessonStep===4)return leaveLesson()
- if(lessonStep===3){
+ if(lessonStep===5)return leaveLesson()
+ if(lessonStep===4){
    if(!selectedWords.size)return
    const wrong=[...selectedWords].find(w=>!/(.)\1/.test(w))
    if(wrong)return text('demo-feedback',wrong+' has no double letters. Tap it again to remove it.')
@@ -1069,11 +1126,13 @@ $('replay-lesson').onclick=()=>{
  $('lesson-title').focus({preventScroll:true})
  $('lesson').scrollIntoView({block:'nearest'})
 }
-const offerLesson=!store.learned&&!Object.keys(store.drafts).length&&!Object.keys(store.solved).length&&!store.run
+// A saved board can exist before the first interaction. Only an explicit
+// finish or skip closes onboarding, including on a shared puzzle URL.
+const offerLesson=!['completed','skipped'].includes(store.demoStatus)
 const link=/^v1-(\d{1,3})-(\d{1,3})$/.exec(new URLSearchParams(location.search).get('play'))
 if(link&&all[+link[1]]&&+link[2]<=100){friend=+link[1];target=+link[2];start('challenge')}
 else start(new URLSearchParams(location.search).get('mode')==='gauntlet'?'gauntlet':'daily')
 
-if(offerLesson&&mode==='daily')lesson(1)
+if(offerLesson)lesson(1)
 })();
 </script></body></html>
