@@ -67,13 +67,28 @@
     @media(max-width:750px){.header{min-height:74px}.logo{font-size:25px}.nav button{padding:8px 11px}main{grid-template-columns:1fr;gap:45px;padding:45px 0 70px}.side{max-width:550px}.card{padding:20px}.shell{width:min(100% - 28px,1080px)}}
     @media(max-width:380px){.examples{gap:8px}.sample{font-size:12px;padding:10px}.inputrow{flex-wrap:wrap}.inputrow .primary{width:100%}}
     @media(prefers-reduced-motion:no-preference){button{transition:background .16s ease,border-color .16s ease,transform .16s ease}button:active:not(:disabled){transform:translateY(1px)}}
-  </style>
+  
+/* Laboratory identity: printed instrument panel, not a new layout. */
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.035' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+.logo{position:relative;display:inline-flex;align-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:900;letter-spacing:-.065em;font-size:32px;padding:4px 12px;line-height:1.1;background:linear-gradient(var(--ink),var(--ink)) left top/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left top/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) left bottom/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left bottom/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/2px 9px no-repeat}
+header{border-bottom:3px double var(--line)}
+.lab-strip{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.lab-strip:after{content:"";height:8px;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px);border-bottom:1px solid var(--line)}
+.card{position:relative;border-radius:8px;box-shadow:0 1px 2px #27282408,0 5px 12px #27282408,0 16px 36px #27282406}
+.card:before{content:"";position:absolute;inset:5px;border:1px solid #2728240b;border-radius:4px;pointer-events:none}
+.instrument{display:block;width:100%;height:auto;margin:0 0 22px;color:var(--ink)}
+.sample{border-radius:4px;border-left:3px solid currentColor}
+.sample.yes:before{content:"+";margin-right:9px;font-family:monospace}
+.sample.no:before{content:"−";margin-right:9px;font-family:monospace}
+@media(prefers-reduced-motion:no-preference){.sample:last-child{animation:stamp-in 160ms ease-out both}@keyframes stamp-in{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:750px){.logo{font-size:26px}.header{gap:10px;flex-wrap:wrap;padding:12px 0}.instrument{max-width:250px}}
+</style>
 </head>
 <body>
-  <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">the rule<span style="color:#7a8c36">.</span></a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="reset" title="Start a different puzzle">New puzzle ↗</button></nav></div></header>
+  <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">the rule</a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="reset" title="Start a different puzzle">New puzzle ↗</button></nav></div></header>
   <main class="shell">
     <section aria-label="Game">
-      <div class="eyebrow" id="mode-label">Today's experiment</div>
+      <div class="lab-strip">Department of hidden patterns / Field station 01</div><div class="eyebrow" id="mode-label">Today's experiment</div>
       <h1>Find what<br>connects them<span style="color:#809144">.</span></h1>
       <p class="lede">Some things belong. Others don't. Test your ideas, uncover the pattern, then prove you understand it.</p>
       <div class="card">
@@ -98,7 +113,7 @@
       </div>
     </section>
     <aside class="side" aria-label="How to play and statistics">
-      <div class="tiny" style="margin-bottom:12px">FIELD NOTES / 001</div><h3>How to play</h3>
+      <svg class="instrument" viewBox="0 0 255 116" aria-hidden="true"><rect x="1" y="1" width="253" height="114" rx="3" fill="none" stroke="#aaa99a"/><path d="M12 19H243M12 94H243" stroke="#aaa99a"/><text x="12" y="13" font-size="8" font-family="monospace" letter-spacing="1" fill="#66685e">PATTERN ANALYSER / TYPE 01</text><g stroke="#aaa99a" stroke-width=".6"><path d="M15 26V87"/><path d="M31 26V87"/><path d="M47 26V87"/><path d="M63 26V87"/><path d="M79 26V87"/><path d="M95 26V87"/><path d="M111 26V87"/><path d="M127 26V87"/><path d="M143 26V87"/><path d="M159 26V87"/><path d="M175 26V87"/><path d="M191 26V87"/><path d="M207 26V87"/><path d="M223 26V87"/><path d="M239 26V87"/><path d="M12 40H243M12 56H243M12 72H243"/></g><path d="M15 72H43V40H71V72H99V40H127V72H155V40H183V72H211V40H240" stroke="#316e51" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="240" cy="40" r="3" fill="#316e51"/><text x="12" y="106" font-size="8" font-family="monospace" fill="#66685e">SIGNAL: PATTERN DETECTED</text></svg><div class="tiny" style="margin-bottom:12px">FIELD NOTES / 001</div><h3>How to play</h3>
       <div class="step"><span class="number">01</span><span>Study the accepted and rejected examples.</span></div>
       <div class="step"><span class="number">02</span><span>Enter examples of your own to test a hypothesis.</span></div>
       <div class="step"><span class="number">03</span><span>When you're confident, classify three unseen examples.</span></div>
@@ -107,10 +122,10 @@
       <div class="stat"><span class="muted">Current experiments</span><strong id="today-stat">0</strong></div>
       <div class="stat"><span class="muted">Current mode</span><strong id="mode-stat">Daily</strong></div>
       <p style="font-size:12px;color:var(--muted);margin-top:20px">No account needed. Your progress stays in this browser.</p>
-      <span class="tag">BUILD 0.2 · CONTENT EXPANSION</span>
+      <span class="tag">BUILD 0.3 · FIELD STATION</span>
     </aside>
   </main>
-  <footer><div class="shell">the rule. / think carefully, test boldly.</div></footer>
+  <footer><div class="shell">the rule / think carefully, test boldly.</div></footer>
   <script>
   (() => {
     "use strict";
