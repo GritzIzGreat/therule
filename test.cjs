@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const html=require('node:fs').readFileSync('index.html','utf8')
 const code=html.split('<script>')[1].split('</script>')[0]
-const setup=new Function('document','location','localStorage','navigator','history',code.replace(/\}\)\(\);\s*$/, 'globalThis.snapshot=()=>({all,r,p,mode,idx,run,store,pickProof,score});})();'))
+const setup=new Function('document','location','localStorage','navigator','history',code.replace(/\}\)\(\);\s*$/, 'globalThis.snapshot=()=>({all,r,p,mode,idx,run,store,pickProof,score,varyScene});})();'))
 let shared
 function launch(url='https://example.test/',storage={}){
  function node(id){
@@ -188,3 +188,14 @@ solve()
 assert.equal(ui['today-stat'].textContent,0)
 assert.match(ui.ledger.textContent,/Score stops at 0/)
 console.log('New pack, resume, replay, score display, floor and puzzle links passed')
+
+const {varyScene}=snapshot()
+for(const [name,keys] of Object.entries({wind:2,altitude:3,flight:3,pass:1,coast:2,breeze:2,drift:0,swing:0,sparkle:0})){
+ const vars=new Map()
+ let rate
+ const target={style:{setProperty:(k,v)=>vars.set(k,v)},getAnimations:()=>[{animationName:name,updatePlaybackRate:r=>rate=r}]}
+ varyScene({type:'animationiteration',animationName:name,target})
+ assert.equal(vars.size,keys)
+ if(['wind','flight','pass','drift','swing','sparkle'].includes(name))assert(rate>=.84&&rate<=1.16)
+}
+console.log('Scenery variations and timing passed')
