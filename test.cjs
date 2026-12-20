@@ -5,7 +5,7 @@ const setup=new Function('document','location','localStorage','navigator','histo
 let shared
 function launch(url='https://example.test/',storage={}){
  function node(id){
-   return {id,children:[],classList:{toggle(){}},setAttribute(){},append(el){this.children.push(el)},prepend(el){this.children.unshift(el)},replaceChildren(...els){this.children=els},focus(){},scrollIntoView(){}}
+   return {id,style:{},children:[],classList:{toggle(){}},setAttribute(){},append(el){this.children.push(el)},prepend(el){this.children.unshift(el)},replaceChildren(...els){this.children=els},focus(){},scrollIntoView(){}}
  }
  const els=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],node(m[1])]))
  const document={getElementById:id=>els[id],querySelector:s=>els[s]??=node(s),querySelectorAll:()=>['daily','visual','unlimited','gauntlet'].map(x=>els[x]),createElement:node,addEventListener(){}}
@@ -30,7 +30,7 @@ function solve(){
  assert(snapshot().r.win)
 }
 const {all,pickProof}=snapshot()
-assert.equal(all.length,119)
+assert.equal(all.length,143)
 for(const p of all){
  const tests=p.samples.map(value=>({value}))
  const proof=pickProof(p,{tests,seen:[]})
@@ -109,7 +109,7 @@ for(let j=0;j<5;j++){
 }
 assert.equal(snapshot().run.total,500)
 assert.equal(snapshot().store.record,500)
-console.log('119 proofs and completions, streak, shapes, duplicates, score, reload, fresh challenge, loss, restart and 500-point Gauntlet passed')
+console.log('143 proofs and completions, streak, shapes, duplicates, score, reload, fresh challenge, loss, restart and 500-point Gauntlet passed')
 
 click('motion')
 ui=launch(undefined,data)
@@ -122,3 +122,69 @@ submit()
 click('begin-verify')
 assert(!snapshot().r.proof.some(x=>x.toLowerCase()==='mango'))
 console.log('Motion preference and retesting passed')
+
+assert.equal(all[107].id,'shape-0')
+assert.equal(all[118].id,'shape-11')
+assert.equal(new Set(all.map(p=>p.id)).size,143)
+const added=all.slice(119)
+for(const kind of ['word','number','shape']){
+ assert.equal(added.filter(p=>p.kind===kind).length,8)
+}
+for(const p of added){
+ assert.deepEqual(p.samples.map(p.fn),[true,false,true,false],p.id)
+}
+let progress={}
+ui=launch(undefined,progress)
+click('fresh-pack')
+const current=snapshot().idx
+assert(current>=119)
+click('hint')
+assert.equal(ui['today-stat'].textContent,85)
+click('begin-verify')
+ui.tiles.children[0].onclick()
+ui=launch(undefined,progress)
+click('fresh-pack')
+assert.equal(snapshot().idx,current)
+assert.equal(ui.picked.textContent,'1 selected')
+ui.tiles.children[0].onclick()
+answer()
+const seen=new Set([current])
+for(let i=1;i<24;i++){
+ click('next')
+ assert(!seen.has(snapshot().idx))
+ seen.add(snapshot().idx)
+ assert.equal(ui['today-stat'].textContent,100)
+ solve()
+}
+assert.equal(ui['#result h3'].textContent,'All 24 rules solved!')
+click('share')
+ui=launch(shared.split('\n').at(-1))
+assert(seen.has(snapshot().idx))
+assert.equal(snapshot().mode,'challenge')
+ui=launch(undefined,progress)
+click('fresh-pack')
+assert(!snapshot().r.win)
+solve()
+ui=launch('https://example.test/?play=v1-0-75')
+assert.equal(ui['today-stat'].textContent,100)
+for(const input of ['?','Apple']){
+ ui.guess.value=input
+ submit()
+ assert.equal(ui['today-stat'].textContent,100)
+}
+ui.guess.value='Rabbit'
+submit()
+assert.equal(ui['today-stat'].textContent,98)
+click('hint')
+assert.equal(ui['today-stat'].textContent,83)
+for(const pts of [63,43,23,3,0]){
+ click('begin-verify')
+ answer(false)
+ assert.equal(ui['today-stat'].textContent,pts)
+}
+assert.equal(ui.remaining.style.transform,'scaleX(0)')
+assert.equal(ui['test-price'].textContent,'Free')
+solve()
+assert.equal(ui['today-stat'].textContent,0)
+assert.match(ui.ledger.textContent,/Score stops at 0/)
+console.log('New pack, resume, replay, score display, floor and puzzle links passed')
