@@ -8,7 +8,7 @@ Open index.html in a browser or serve this folder with python3 -m http.server 80
 - Shapes has 12 rules. Tap each of four slots to cycle through circle, triangle, square and diamond, then test the strip.
 - Gauntlet has five rounds and three shared lives. A failed verification costs one life. Return to Gauntlet to resume. The best cumulative score stays in this browser.
 - Each round starts at 100 points. Tests cost 2, the optional hint costs 15 and misses cost 20.
-- To solve a puzzle, choose the rule, supply any missing value and select every matching tile from eight examples. The whole proof is checked at once. Back keeps the same tiles until you test a new example.
+- To solve a puzzle, select every matching tile in the bank of eight, then press Check answer. Extra and missing selections both count as a miss. Keep testing preserves your selections until you test a new example.
 - Share challenge copies a puzzle and target score. The link uses a versioned, zero-based puzzle index, so preserve catalogue order. Gauntlet results link to the mode and runs vary. Share from a hosted URL so friends can open the game.
 
 Scores and rules are client-side and intended for casual play. Storage is local to the browser. Verification skips tested samples until the pool is exhausted and gives a warning before reusing them.
