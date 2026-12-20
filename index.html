@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
   <meta name="description" content="The Rule: conduct experiments, discover hidden patterns, prove your theory.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%224%22%20fill%3D%22%23fffdf6%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23272824%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M12%202H2V12M2%2032V42H12%22%2F%3E%3Cpath%20d%3D%22M32%202H42V12M42%2032V42H32%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23272824%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M10%2011H22C29%2011%2032%2013%2032%2017Q32%2022%2025%2023Q28%2023%2030%2027L32%2031L35%2032V33H26L21%2024H19V31L22%2032V33H10V32L13%2031V13L10%2012ZM19%2013V22H21Q26%2022%2026%2017.5Q26%2013%2021%2013Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <title>the rule — a game of deduction</title>
   <style>
     :root{color-scheme:light;--paper:#f5f2e9;--ink:#272824;--muted:#73756e;--line:#d9d8cf;--lime:#d6ef6d;--yes:#316e51;--no:#a34f47;--panel:#fffdf6}
@@ -15,7 +16,7 @@
     .shell{width:min(100% - 40px,1080px);margin:auto}
     header{border-bottom:1px solid var(--line)}
     .header{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .logo{font-size:28px;font-weight:800;letter-spacing:-1.9px;text-decoration:none;color:inherit}
+
     .nav{display:flex;gap:9px;flex-wrap:wrap}
     .nav button,.ghost{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:9px 15px;font-size:13px;font-weight:650}
     .nav button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -55,7 +56,7 @@
     .resultactions{display:flex;gap:9px;flex-wrap:wrap}
     .resultactions button{border-radius:8px;padding:10px 14px;border:1px solid #5e6933;background:transparent;font-weight:700;font-size:13px}
     .resultactions button:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
-.logo{position:relative;display:inline-flex;align-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:900;letter-spacing:-.065em;font-size:32px;padding:4px 12px;line-height:1.1;background:linear-gradient(var(--ink),var(--ink)) left top/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left top/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) left bottom/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left bottom/2px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/9px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) right bottom/2px 9px no-repeat}
+
 .sample{border-radius:4px;border-left:3px solid currentColor}
 :root{--muted:#60625a;--no:#98443c}
 .card-heading{justify-content:start;margin-bottom:15px}
@@ -137,13 +138,13 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 /* Separate altitude, wind and basket motion so the balloon stays upright. */
 @keyframes wind{
   0%,100%{transform:translateX(-12%)}
-  44%{transform:translateX(23%)}
-  68%{transform:translateX(14%)}
+  44%{transform:translateX(var(--reach,23%))}
+  68%{transform:translateX(var(--return,14%))}
 }
 @keyframes altitude{
   0%,100%{transform:translateY(5%) rotate(-1deg)}
-  37%{transform:translateY(-13%) rotate(1.4deg)}
-  62%{transform:translateY(-9%) rotate(.4deg)}
+  37%{transform:translateY(var(--lift,-13%)) rotate(var(--lean,1.4deg))}
+  62%{transform:translateY(var(--level,-9%)) rotate(.4deg)}
   83%{transform:translateY(2%) rotate(-.8deg)}
 }
 @keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
@@ -158,17 +159,17 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 /* Cross the valley behind the board, then climb past the sun. */
 @keyframes flight{
   0%{transform:translate(-98vw,10vh)}
-  23%{transform:translate(-69vw,18vh)}
+  23%{transform:translate(-69vw,var(--entry,18vh))}
   47%{transform:translate(-39vw,22vh)}
-  72%{transform:translate(-8vw,5vh)}
-  90%{transform:translate(14vw,-2vh)}
+  72%{transform:translate(-8vw,var(--exit,5vh))}
+  90%{transform:translate(14vw,var(--height,-2vh))}
   100%{transform:translate(27vw,-4vh)}
 }
-@keyframes coast{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@keyframes coast{0%,100%{transform:translateY(3px)}50%{transform:translateY(var(--bob,-4px))}}
 @keyframes beat{
   0%,28%,60%,100%{transform:rotate(0)}
   8%,41%{transform:rotate(19deg)}
-  18%,51%{transform:rotate(-38deg)}
+  18%,51%{transform:rotate(var(--wing,-38deg))}
 }
 .flock{animation:flight 48s linear -37.5s infinite}
 .bird{animation:coast var(--period) ease-in-out var(--phase) infinite}
@@ -177,6 +178,7 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
   @keyframes pass{
     0%{opacity:0;transform:translate(-36%,15%)}
     15%,84%{opacity:1}
+    50%{transform:translate(49%,var(--arc,-5%))}
     100%{opacity:0;transform:translate(135%,-24%)}
   }
   .flock{transform-box:border-box;animation:pass 12s linear -3s infinite}
@@ -185,9 +187,9 @@ summary{padding:13px 20px;font-size:13px;font-weight:650;cursor:pointer;text-ali
 /* Bend the crowns while keeping the base of each trunk planted. */
 @keyframes breeze{
   0%,100%{transform:skewX(.25deg)}
-  19%{transform:skewX(-1.12deg)}
+  19%{transform:skewX(var(--puff,-1.12deg))}
   33%{transform:skewX(-.48deg)}
-  48%{transform:skewX(-1.85deg)}
+  48%{transform:skewX(var(--gust,-1.85deg))}
   74%{transform:skewX(.42deg)}
   86%{transform:skewX(-.33deg)}
 }
@@ -223,7 +225,7 @@ button:active:not(:disabled){transform:scale(.97)}
  .shell,main.shell{width:calc(100% - 20px)}
  main.shell{padding:12px 0 calc(30px + env(safe-area-inset-bottom))}
  .header{padding-top:8px;gap:5px}
- .logo{min-height:44px}
+
  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
  .nav button{padding:4px 0;font-size:clamp(11px,3.25vw,13px)}
  h1{font-size:clamp(35px,10vw,46px);margin:4px auto}
@@ -265,6 +267,33 @@ button:active:not(:disabled){transform:scale(.97)}
  #keys svg{width:22px;height:22px}
  #question{font-size:16px}
  .test-label:has(~ .inputrow #keys:not([hidden])) label{font-size:11px}
+}
+/* Keep the hit area and nav still as the corners open. */
+.logo{position:relative;display:block;width:44px;height:44px;color:var(--ink);flex:none}
+.logo svg{display:block;overflow:visible;pointer-events:none}
+.logo text{font:bold 32px "Times New Roman",serif;letter-spacing:-1.4px;opacity:var(--reveal,0)}
+.logo .initial{transform:translateX(var(--shift,0px))}
+.logo .end{transform:translateX(var(--open,0px))}
+.logo .prefix{transform:translateX(var(--inset,9px))}
+.logo .suffix{transform:translateX(var(--outset,-16px))}
+.logo::after{content:"";position:absolute;inset:0 calc(-1 * var(--open,0px)) 0 0}
+.logo:focus-visible{outline:none}
+.logo:focus-visible::after{outline:3px solid #547d31;outline-offset:3px}
+.logo:focus-visible,.logo:active{--open:96px;--shift:52px;--reveal:1;--inset:0px;--outset:0px}
+@media(hover:hover) and (pointer:fine){
+ .logo:hover{--open:96px;--shift:52px;--reveal:1;--inset:0px;--outset:0px}
+}
+@media(max-width:620px){
+ .logo svg{transform:translateX(calc(-.5 * var(--open,0px)))}
+ .logo::after{inset:0 calc(-.5 * var(--open,0px))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .logo svg,.logo .end,.logo .initial,.logo text{transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .12s ease}
+ .logo text{transition-delay:0s,calc(var(--reveal,0) * .07s)}
+}
+footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-weight:600;text-shadow:0 1px 3px #102e30}
+@media(max-width:980px),(max-height:540px){
+ footer{position:static;width:fit-content;margin:0 0 max(10px,env(safe-area-inset-bottom)) 10px;background:#183e3bea;padding:6px 10px;border-radius:10px;font-size:12px}
 }
 </style>
 </head>
@@ -377,7 +406,13 @@ button:active:not(:disabled){transform:scale(.97)}
 </svg>
 </div>
 
-  <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">the rule</a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
+  <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">
+  <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="currentColor">
+    <g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2H2V12M2 32V42H12"/><g class="end"><path d="M32 2H42V12M42 32V42H32"/></g></g>
+    <text class="prefix" x="10" y="33" textLength="47" lengthAdjust="spacingAndGlyphs">The</text>
+    <g class="initial"><path fill-rule="evenodd" d="M10 11H22C29 11 32 13 32 17Q32 22 25 23Q28 23 30 27L32 31L35 32V33H26L21 24H19V31L22 32V33H10V32L13 31V13L10 12ZM19 13V22H21Q26 22 26 17.5Q26 13 21 13Z"/></g>
+    <text class="suffix" x="86" y="33" textLength="42" lengthAdjust="spacingAndGlyphs">ule</text>
+  </svg></a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
   <main class="shell">
     <section aria-label="Game">
       <div class="eyebrow" id="mode-label"></div>
@@ -419,6 +454,7 @@ button:active:not(:disabled){transform:scale(.97)}
       <button class="linkbutton" id="motion">Pause scenery</button>
     </details></div>
   </main>
+  <footer>Made by GritzIzGreat</footer>
   <script>
   (() => {
     "use strict";
@@ -558,6 +594,32 @@ function save(){
  try{localStorage.setItem(storageKey,JSON.stringify(store))}
  catch{document.querySelector('.side>p').textContent='Storage unavailable. Progress lasts for this session.'}
 }
+// Vary only interior poses. Common endpoints keep successive cycles continuous.
+function varyScene({animationName:name,target,type}){
+ // Change speed at a cycle boundary without resetting the animation clock.
+ // Keep the burner paired with its envelope and both wings in sync.
+ if(type==='animationiteration'&&['wind','flight','pass','drift','swing','sparkle'].includes(name)){
+   const track=target.getAnimations?.().find(a=>a.animationName===name)
+   track?.updatePlaybackRate?.(.84+Math.random()*.32)
+ }
+ const set=(key,lo,hi,unit)=>target.style.setProperty('--'+key,(lo+Math.random()*(hi-lo)).toFixed(2)+unit)
+ switch(name){
+   case 'wind':
+     set('reach',12,28,'%');set('return',-4,10,'%');break
+   case 'altitude':
+     set('lift',-16,-9,'%');set('lean',.3,1.9,'deg');set('level',-8,1,'%');break
+   case 'flight':
+     set('entry',13,22,'vh');set('exit',2,10,'vh');set('height',-5,2,'vh');break
+   case 'pass':
+     set('arc',-18,11,'%');break
+   case 'coast':
+     set('wing',-49,-25,'deg');set('bob',-8,-1,'px');break
+   case 'breeze':
+     set('puff',-1.4,-.3,'deg');set('gust',-2.2,-.75,'deg');break
+ }
+}
+document.addEventListener('animationstart',varyScene)
+document.addEventListener('animationiteration',varyScene)
 function motion(){
  document.querySelector('.valley').classList.toggle('paused',!!store.paused)
  $('motion').textContent=store.paused?'Resume scenery':'Pause scenery'
