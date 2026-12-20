@@ -101,7 +101,7 @@ header{border-bottom:3px double var(--line)}
           <div class="divider"></div>
           <form id="test-form"><label for="guess">Run an experiment</label><div class="inputrow"><input id="guess" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word or number…" required><button class="primary" type="submit">Test →</button></div></form>
           <p class="notice" id="notice" role="status" aria-live="polite"></p>
-          <div class="footrow"><span class="tiny"><span id="count">0</span> experiments run</span><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
+          <div class="footrow"><span class="tiny"><span id="count">0</span> experiments run</span><button class="linkbutton" id="hint">Get a hint</button><button class="linkbutton" id="begin-verify">I know the rule →</button></div>
           <div class="verify hidden" id="verify">
             <h3>Prove your theory.</h3><p>For each new example, decide whether it follows the hidden rule. Classify all three correctly to solve the puzzle. Incorrect attempts count against your score.</p>
             <p class="tiny" id="verify-progress">Example 1 of 3</p><h3 id="verify-item" style="font-size:26px"></h3>
@@ -120,9 +120,9 @@ header{border-bottom:3px double var(--line)}
       <div class="divider"></div><h3>Your notebook</h3>
       <div class="stat"><span class="muted">Puzzles solved</span><strong id="solved-stat">0</strong></div>
       <div class="stat"><span class="muted">Current experiments</span><strong id="today-stat">0</strong></div>
-      <div class="stat"><span class="muted">Current mode</span><strong id="mode-stat">Daily</strong></div>
+      <div class="stat"><span class="muted">Daily streak</span><strong id="streak-stat">0</strong></div><div class="stat"><span class="muted">Best daily streak</span><strong id="best-stat">0</strong></div><div class="stat"><span class="muted">Current mode</span><strong id="mode-stat">Daily</strong></div>
       <p style="font-size:12px;color:var(--muted);margin-top:20px">No account needed. Your progress stays in this browser.</p>
-      <span class="tag">BUILD 0.3 · FIELD STATION</span>
+      <span class="tag">BUILD 0.4 · FIELD STATION</span>
     </aside>
   </main>
   <footer><div class="shell">the rule / think carefully, test boldly.</div></footer>
@@ -184,7 +184,7 @@ header{border-bottom:3px double var(--line)}
     try{store=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch{store={}}
     if(!store||typeof store!=="object")store={};
     store.solved=store.solved||{};
-    let mode="daily",freeIndex=(dailyIndex()+1)%puzzles.length,puzzle=null,tests=[],step=0,wrong=0,complete=false,locked=false;
+    let hints=0, checkItems=[]; let mode="daily",freeIndex=(dailyIndex()+1)%puzzles.length,puzzle=null,tests=[],step=0,wrong=0,complete=false,locked=false;
     function persist(){try{localStorage.setItem(storageKey,JSON.stringify(store))}catch{}}
     function clean(raw){return String(raw||"").trim()}
     function valid(value){return puzzle.kind==="number"?/^-?\d{1,8}$/.test(value):/^[a-zA-Z]{2,32}$/.test(value)}
@@ -194,10 +194,10 @@ header{border-bottom:3px double var(--line)}
       for(const item of tests){const node=document.createElement("div");node.className="sample "+(item.ok?"yes":"no");node.textContent=item.value;(item.ok?a:b).append(node)}
     }
     function setNotice(message,type=""){$("notice").textContent=message;$("notice").className="notice "+type}
-    function drawStats(){$("solved-stat").textContent=Object.keys(store.solved).length;$("today-stat").textContent=tests.length-4;$("count").textContent=tests.length-4;$("mode-stat").textContent=mode==="daily"?"Daily":"Unlimited"}
+    function streaks(){const dates=[...new Set(Object.keys(store.solved).filter(k=>/^\d{4}-\d{2}-\d{2}:/.test(k)).map(k=>k.slice(0,10)))].sort();let best=0,run=0,last=null;for(const date of dates){const day=Date.parse(date)/86400000;run=day===last+1?run+1:1;best=Math.max(best,run);last=day}const now=Math.floor(Date.now()/86400000);return {current:last===now||last===now-1?run:0,best}} function drawStats(){const st=streaks();$("streak-stat").textContent=st.current;$("best-stat").textContent=st.best;$("solved-stat").textContent=Object.keys(store.solved).length;$("today-stat").textContent=tests.length-4;$("count").textContent=tests.length-4;$("mode-stat").textContent=mode==="daily"?"Daily":"Unlimited"}
     function start(){
       puzzle=puzzles[mode==="daily"?dailyIndex():freeIndex];
-      tests=puzzle.samples.map(value=>({value,ok:puzzle.fn(value)}));step=0;wrong=0;locked=false;complete=false;
+      tests=puzzle.samples.map(value=>({value,ok:puzzle.fn(value)}));step=0;wrong=0;hints=0;locked=false;complete=false;$("hint").disabled=false;
       $("puzzle-name").textContent="Experiment "+String(puzzles.indexOf(puzzle)+1).padStart(3,"0");$("difficulty").textContent=puzzle.difficulty;
       $("mode-label").textContent=mode==="daily"?"Daily experiment · "+today():"Unlimited experiment · "+String(freeIndex+1).padStart(3,"0");
       $("guess").placeholder=puzzle.kind==="number"?"Enter a whole number…":"Enter a word…";
@@ -205,22 +205,22 @@ header{border-bottom:3px double var(--line)}
       $("begin-verify").disabled=false;$("test-form").querySelector("button").disabled=false;$("guess").disabled=false;
       setNotice("");drawExamples();drawStats();
       const saved=store.solved[key()];
-      if(saved){tests=saved.tests;wrong=saved.wrong||0;drawExamples();finish(true)}
+      if(saved){tests=saved.tests;wrong=saved.wrong||0;hints=saved.hints||0;drawExamples();finish(true)}
     }
     function setMode(next){mode=next;$("daily").setAttribute("aria-pressed",String(mode==="daily"));$("unlimited").setAttribute("aria-pressed",String(mode==="unlimited"));start()}
     function nextPuzzle(){if(mode==="daily"){setMode("unlimited")}else{freeIndex=(freeIndex+1)%puzzles.length;start()}}
     function beginVerification(){
-      if(complete)return;locked=true;$("verify").classList.remove("hidden");$("begin-verify").disabled=true;
-      $("guess").disabled=true;$("test-form").querySelector("button").disabled=true;step=0;wrong=0;drawCheck();$("verify-yes").focus();
+      if(complete)return;locked=true;$("hint").disabled=true;$("verify").classList.remove("hidden");$("begin-verify").disabled=true;
+      $("guess").disabled=true;$("test-form").querySelector("button").disabled=true;step=0;checkItems=[...puzzle.checks].sort((a,b)=>{const hash=x=>[...x].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,Date.now()>>>12);return hash(a)-hash(b)}).slice(0,3);drawCheck();$("verify-yes").focus();
     }
     function drawCheck(){
       $("verify-progress").textContent="Example "+(step+1)+" of 3";
-      $("verify-item").textContent=puzzle.checks[step*2+(step%2)];
+      $("verify-item").textContent=checkItems[step];
       $("verify-message").textContent="";
     }
     function verify(choice){
       if(!locked||complete)return;
-      const item=puzzle.checks[step*2+(step%2)],correct=puzzle.fn(item);
+      const item=checkItems[step],correct=puzzle.fn(item);
       if(choice!==correct){wrong++;$("verify-message").textContent="Not quite. You can keep trying, but this will count as a mistake."}
       else{$("verify-message").textContent="Correct."}
       if(choice===correct){step++;if(step>=3){finish(false);return}drawCheck()}
@@ -228,8 +228,8 @@ header{border-bottom:3px double var(--line)}
     function finish(restored){
       complete=true;locked=false;
       $("play-area").classList.add("hidden");$("result").classList.remove("hidden");
-      $("answer").textContent=puzzle.rule+(restored?" You already completed this experiment.":" Completed with "+(tests.length-4)+" tests and "+wrong+" verification mistakes.");
-      if(!restored){store.solved[key()]={tests,wrong};persist()}drawStats();
+      $("answer").textContent=puzzle.rule+(restored?" You already completed this experiment.":" Completed with "+(tests.length-4)+" tests and "+wrong+" verification mistakes and "+hints+" hints.");
+      if(!restored){store.solved[key()]={tests,wrong,hints};persist()}drawStats();
     }
     $("test-form").addEventListener("submit",event=>{
       event.preventDefault();if(locked||complete)return;
@@ -239,13 +239,14 @@ header{border-bottom:3px double var(--line)}
       const ok=puzzle.fn(value);tests.push({value,ok});$("guess").value="";drawExamples();drawStats();
       setNotice(ok?"Accepted. What does that tell you?":"Rejected. Refine your theory.",ok?"good":"bad");$("guess").focus();
     });
+    $("hint").addEventListener("click",()=>{if(complete||locked)return;hints++;$("hint").disabled=true;setNotice(puzzle.hint||({vowels:"Look at the beginning.",doubles:"Compare neighbouring letters.",length:"Count the letters.",ends:"Look at the final letter.",odd:"Think about parity.",three:"Think about division.",square:"Try multiplying a number by itself.",palindrome:"Read in both directions.",five:"Look at the final digit.",vowelcount:"Count A, E, I, O and U."}[puzzle.id]||"Compare the accepted examples carefully."));});
     $("begin-verify").addEventListener("click",beginVerification);
     $("verify-yes").addEventListener("click",()=>verify(true));$("verify-no").addEventListener("click",()=>verify(false));
     $("daily").addEventListener("click",()=>setMode("daily"));$("unlimited").addEventListener("click",()=>setMode("unlimited"));
     $("reset").addEventListener("click",()=>{if(mode==="daily")setMode("unlimited");else nextPuzzle()});
     $("next").addEventListener("click",nextPuzzle);
     $("share").addEventListener("click",async()=>{
-      const message="the rule. | "+(mode==="daily"?"daily "+today():"experiment "+(freeIndex+1))+"\nSolved in "+(tests.length-4)+" tests · "+wrong+" mistakes\n"+location.origin+location.pathname;
+      const message="the rule. | "+(mode==="daily"?"daily "+today():"experiment "+(freeIndex+1))+"\nSolved in "+(tests.length-4)+" tests · "+wrong+" mistakes · "+hints+" hints\n"+location.origin+location.pathname;
       try{await navigator.clipboard.writeText(message);$("share").textContent="Copied!";setTimeout(()=>$("share").textContent="Copy result",1400)}
       catch{$("share").textContent="Copy unavailable";}
     });
