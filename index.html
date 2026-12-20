@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
   <meta name="description" content="The Rule: conduct experiments, discover hidden patterns, prove your theory.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%224%22%20fill%3D%22%23fffdf6%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23272824%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M12%202H2V12M2%2032V42H12%22%2F%3E%3Cpath%20d%3D%22M32%202H42V12M42%2032V42H32%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23272824%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M10%2011H22C29%2011%2032%2013%2032%2017Q32%2022%2025%2023Q28%2023%2030%2027L32%2031L35%2032V33H26L21%2024H19V31L22%2032V33H10V32L13%2031V13L10%2012ZM19%2013V22H21Q26%2022%2026%2017.5Q26%2013%2021%2013Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-  <title>the rule — a game of deduction</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23153c34%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ddf582%22%20d%3D%22M5%201.5H1.5V5M11%201.5H14.5V5M1.5%2011V14.5H5M14.5%2011V14.5H11%22%2F%3E%3Cpath%20fill%3D%22%23fffdf2%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4%203.5H8.4Q12%203.5%2012%206.1Q12%208%209.8%208.5L12.1%2011.7L13%2012V12.6H10L7.8%209H7V11.7L8%2012V12.6H4V12L5%2011.7V4.4L4%204.1ZM7%204.5V8H8Q9.8%208%209.8%206.2Q9.8%204.5%208%204.5Z%22%2F%3E%3C%2Fsvg%3E">
+  <title>The Rule</title>
   <style>
     :root{color-scheme:light;--paper:#f5f2e9;--ink:#272824;--muted:#73756e;--line:#d9d8cf;--lime:#d6ef6d;--yes:#316e51;--no:#a34f47;--panel:#fffdf6}
     *{box-sizing:border-box}
@@ -268,28 +268,29 @@ button:active:not(:disabled){transform:scale(.97)}
  #question{font-size:16px}
  .test-label:has(~ .inputrow #keys:not([hidden])) label{font-size:11px}
 }
-/* Keep the hit area and nav still as the corners open. */
-.logo{position:relative;display:block;width:44px;height:44px;color:var(--ink);flex:none}
-.logo svg{display:block;overflow:visible;pointer-events:none}
-.logo text{font:bold 32px "Times New Roman",serif;letter-spacing:-1.4px;opacity:var(--reveal,0)}
-.logo .initial{transform:translateX(var(--shift,0px))}
-.logo .end{transform:translateX(var(--open,0px))}
-.logo .prefix{transform:translateX(var(--inset,9px))}
-.logo .suffix{transform:translateX(var(--outset,-16px))}
-.logo::after{content:"";position:absolute;inset:0 calc(-1 * var(--open,0px)) 0 0}
+/* Both text windows reveal only the space the R and corners have opened. */
+.logo{position:relative;display:block;flex:none;width:44px;height:44px;color:#153c34;--span:0px;--offset:0px;--cut:100%}
+.logo svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.logo .initial{transform:translateX(var(--offset))}
+.logo .end{transform:translateX(var(--span))}
+.logo .prefix,.logo .suffix{clip-path:inset(0 var(--cut) 0 0)}
+.logo .prefix{left:10px}
+.logo .suffix{left:34px;transform:translateX(var(--offset))}
+.logo::after{content:"";position:absolute;inset:0 calc(-1 * var(--span)) 0 0}
 .logo:focus-visible{outline:none}
 .logo:focus-visible::after{outline:3px solid #547d31;outline-offset:3px}
-.logo:focus-visible,.logo:active{--open:96px;--shift:52px;--reveal:1;--inset:0px;--outset:0px}
+.logo:focus-visible,.logo:active{--span:96px;--offset:52px;--cut:0%}
 @media(hover:hover) and (pointer:fine){
- .logo:hover{--open:96px;--shift:52px;--reveal:1;--inset:0px;--outset:0px}
+ .logo:hover{--span:96px;--offset:52px;--cut:0%}
 }
 @media(max-width:620px){
- .logo svg{transform:translateX(calc(-.5 * var(--open,0px)))}
- .logo::after{inset:0 calc(-.5 * var(--open,0px))}
+ .logo .lockup{display:block;position:relative;transform:translateX(calc(-.5 * var(--span)))}
+ .logo::after{inset:0 calc(-.5 * var(--span))}
 }
 @media(prefers-reduced-motion:no-preference){
- .logo svg,.logo .end,.logo .initial,.logo text{transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .12s ease}
- .logo text{transition-delay:0s,calc(var(--reveal,0) * .07s)}
+ .logo .initial,.logo .end,.logo .lockup,.logo .prefix,.logo .suffix{
+   transition:transform .38s cubic-bezier(.32,.04,.16,1),clip-path .38s cubic-bezier(.32,.04,.16,1)
+ }
 }
 footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-weight:600;text-shadow:0 1px 3px #102e30}
 @media(max-width:980px),(max-height:540px){
@@ -407,12 +408,25 @@ footer{position:fixed;left:20px;bottom:16px;color:#fffdf6;font-size:13px;font-we
 </div>
 
   <header><div class="shell header"><a class="logo" href="./" aria-label="The Rule home">
-  <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="currentColor">
-    <g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2H2V12M2 32V42H12"/><g class="end"><path d="M32 2H42V12M42 32V42H32"/></g></g>
-    <text class="prefix" x="10" y="33" textLength="47" lengthAdjust="spacingAndGlyphs">The</text>
-    <g class="initial"><path fill-rule="evenodd" d="M10 11H22C29 11 32 13 32 17Q32 22 25 23Q28 23 30 27L32 31L35 32V33H26L21 24H19V31L22 32V33H10V32L13 31V13L10 12ZM19 13V22H21Q26 22 26 17.5Q26 13 21 13Z"/></g>
-    <text class="suffix" x="86" y="33" textLength="42" lengthAdjust="spacingAndGlyphs">ule</text>
-  </svg></a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
+<span class="lockup" aria-hidden="true">
+    <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M12 3H6Q3 3 3 6V12M3 32V38Q3 41 6 41H12"/>
+      <path class="end" d="M32 3H38Q41 3 41 6V12M41 32V38Q41 41 38 41H32"/>
+    </svg>
+    <svg class="prefix" width="46" height="44" viewBox="0 0 54.5 44" preserveAspectRatio="none" fill="currentColor">
+      <path d="M0 11H20L20.4 18H19C18 13.4 17 12.6 13 12.6V30Q13 31.5 16.4 31.8V33H3.6V31.8Q7 31.5 7 30V12.6Q3 12.6 1.4 18H0Z"/>
+      <path d="M20 10L27 9V20Q29 17 32.2 17Q37 17 37 22.5V30Q37 31.7 39 31.8V33H30V31.8Q32 31.7 32 30V23Q32 18 27 21.5V30Q27 31.7 29 31.8V33H20V31.8Q22 31.7 22 30V13Q22 11.3 20 11.3Z" transform="translate(3 0) scale(.92 1)"/>
+      <path id="brand-e" fill-rule="evenodd" d="M15 25H5C5 31 10 33 14 28L15 29Q13 33.5 8 33.5Q0 33.5 0 25.5Q0 17 8 17Q15 17 15 25ZM5 23.5H10Q10 18.4 7.6 18.4Q5 18.4 5 23.5Z" transform="translate(39.5 0)"/>
+    </svg>
+    <svg class="initial" width="44" height="44" fill="currentColor">
+      <path fill-rule="evenodd" d="M10 10.5H22Q32 10.5 32 16.8Q32 21.4 25.7 22.5Q28 23 30 26.5L32 30Q33 31.6 34 31.9V33.2H27.4Q26.6 32.6 25 29.5L22 24Q21.5 23.4 19 23.4V30Q19 31.6 22 31.9V33.2H10V31.9Q13 31.6 13 30V13.7Q13 12.2 10 11.9ZM19 12.2V21.8H20.8Q25.8 21.8 25.8 17Q25.8 12.2 20.8 12.2Z"/>
+    </svg>
+    <svg class="suffix" viewBox="0 0 46 44" preserveAspectRatio="none" width="44" height="44" fill="currentColor">
+      <path d="M0 17.6H7V27Q7 32 12 29V20.6Q12 19 10 19V17.6H17V30Q17 31.4 19 31.4V32.5L12 33.4V30.5Q10 33.5 6.5 33.5Q2 33.5 2 28V20.6Q2 19 0 19Z"/>
+      <path transform="translate(1.5 0)" d="M19 10L26 9V30Q26 31.7 28 31.8V33H19V31.8Q21 31.7 21 30V13Q21 11.4 19 11.3Z"/>
+      <use href="#brand-e" x="-8.5"/>
+    </svg>
+  </span></a><nav class="nav" aria-label="Game mode"><button id="daily" aria-pressed="true">Daily</button><button id="unlimited" aria-pressed="false">Unlimited</button><button id="visual">Shapes</button><button id="gauntlet">Gauntlet</button></nav></div></header>
   <main class="shell">
     <section aria-label="Game">
       <div class="eyebrow" id="mode-label"></div>
