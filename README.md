@@ -4,10 +4,11 @@ Open index.html in a browser or serve this folder with python3 -m http.server 80
 
 ## How to play
 
-- Daily rotates through 107 word and number puzzles at midnight UTC. Unlimited allows skipping and keeps drafts by puzzle.
-- Shapes has 12 rules. Tap each of four slots to cycle through circle, triangle, square and diamond, then test the strip.
+- Daily rotates through 107 word and number puzzles at midnight UTC. Unlimited offers 123 word and number puzzles, allows skipping and keeps drafts by puzzle.
+- Shapes has 20 rules. Tap each of four slots to cycle through circle, triangle, square and diamond, then test the strip.
+- The new 24-puzzle collection includes eight word, eight number and eight shape puzzles from Unlimited and Shapes. Solves count across these modes. Unfinished puzzles resume on this device.
 - Gauntlet has five rounds and three shared lives. A failed verification costs one life. Return to Gauntlet to resume. The best cumulative score stays in this browser.
-- Each round starts at 100 points. Tests cost 2, the optional hint costs 15 and misses cost 20.
+- Each round starts at 100 points. Tests cost 2, the optional hint costs 15 and misses cost 20. The board shows the current round score. You can keep playing at zero. Only solved rounds add points to the Gauntlet total.
 - To solve a puzzle, select every matching tile in the bank of eight, then press Check answer. Extra and missing selections both count as a miss. Keep testing preserves your selections until you test a new example.
 - Share challenge copies a puzzle and target score. The link uses a versioned, zero-based puzzle index, so preserve catalogue order. Gauntlet results link to the mode and runs vary. Share from a hosted URL so friends can open the game.
 
